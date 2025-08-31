@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CabBook - Available Cabs</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background-color: #1a202c;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #60a5fa;
+        }
+
+        .header-buttons {
+            display: none;
+            gap: 1rem;
+        }
+
+        .btn {
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-login {
+            background-color: #4b5563;
+        }
+
+        .btn-login:hover {
+            background-color: #374151;
+        }
+
+        .btn-signup {
+            background-color: #3b82f6;
+        }
+
+        .btn-signup:hover {
+            background-color: #2563eb;
+        }
+
+        .mobile-menu-button {
+            display: block;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* Mobile menu base styles - hidden by default, shown by JS toggling 'hidden' class */
+        .mobile-menu {
+            background-color: #1f2937;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            /* No 'display' property here. It will be controlled by the 'hidden' class. */
+        }
+
+        /* The 'hidden' class for toggling visibility with JavaScript */
+        .hidden {
+            display: none !important; /* Ensure it overrides other display properties */
+        }
+
+        .mobile-menu nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu nav .nav-link,
+        .mobile-menu nav .btn {
+            width: auto;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Page Specific Styles */
+        .page-section {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .trip-details {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+            color: #4b5563;
+            font-size: 1.125rem;
+        }
+
+        .trip-details div span {
+            font-weight: 600;
+            color: #1a202c;
+        }
+
+        .cab-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 50rem;
+            margin: 0 auto;
+        }
+
+        .cab-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .cab-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .cab-type {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a202c;
+        }
+
+        .cab-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .cab-details {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .cab-image {
+            width: 8rem;
+            height: 6rem;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            margin-right: 1rem;
+        }
+
+        .cab-description-block {
+            flex-grow: 1;
+        }
+
+        .cab-description {
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+
+        .cab-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .cab-features span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .cab-features i {
+            color: #3b82f6;
+        }
+        .cab-features .wifi-icon {
+            color: #f59e0b; /* A different color for Wi-Fi for distinction */
+        }
+        .cab-features .interior-icon {
+            color: #ef4444; /* A different color for Premium Interior */
+        }
+        .cab-features .space-icon {
+            color: #10b981; /* A different color for Extra Space */
+        }
+
+        .btn-select-cab {
+            background-color: #1a202c;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            margin-left: auto; /* Pushes button to the right */
+        }
+
+        .btn-select-cab:hover {
+            background-color: #2d3748;
+        }
+
+        .back-to-booking {
+            display: block;
+            text-align: center;
+            margin-top: 2rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-to-booking:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a202c;
+            color: white;
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #60a5fa;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #60a5fa;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 0.5rem;
+        }
+
+        .footer-links li a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links li a:hover {
+            color: #60a5fa;
+        }
+
+        .contact-info p {
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info i {
+            margin-right: 0.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-top-left-radius: 0.5rem;
+            border-bottom-left-radius: 0.5rem;
+            background-color: #374151;
+            border: 1px solid #4b5563;
+            color: white;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        }
+
+        .newsletter-button {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem;
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .newsletter-button:hover {
+            background-color: #2563eb;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #6b7280;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+        }
+
+        /* Responsive Styles (Media Queries) */
+        @media (min-width: 768px) {
+            .header-content {
+                display: flex;
+            }
+            .nav-links {
+                display: flex;
+            }
+            .header-buttons {
+                display: flex;
+            }
+            .mobile-menu-button {
+                display: none;
+            }
+            /* Always hide on desktop, using !important for strong override */
+            .mobile-menu {
+                display: none !important;
+            }
+            .cab-card {
+                flex-direction: row;
+                align-items: center;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .newsletter-section-footer {
+                grid-column: span 3 / span 3;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .newsletter-section-footer {
+                grid-column: span 1 / span 1;
+            }
+        }
+
+        /* Custom Alert/Message Box Styles */
+        .message-box-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .message-box {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .message-box h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+
+        .message-box p {
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+
+        .message-box button {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .message-box button:hover {
+            background-color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">CabBook</div>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="booking.html" class="nav-link">Book Cab</a>
+                <a href="avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+            </nav>
+            <div class="header-buttons">
+                  <a href="login.html"><button class="btn btn-login">Login</button></a>
+               <a href="signup.html"><button class="btn btn-signup">Sign Up</button></a> 
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <!-- Added 'hidden' class by default, JavaScript will toggle this -->
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <nav>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="book-your-cab.html" class="nav-link">Book Cab</a>
+                <a href="avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+                 <a href="login.html"><button class="btn btn-login">Login</button></a>
+               <a href="signup.html"><button class="btn btn-signup">Sign Up</button></a> 
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-section">
+        <div class="container">
+            <h1 class="page-title">Available Cabs</h1>
+            <div class="trip-details">
+                <div>From: <span id="display-pickup">Not specified</span></div>
+                <div>To: <span id="display-dropoff">Not specified</span></div>
+                <div>Time: <span id="display-time">Not specified</span></div>
+                <div>Date: <span id="display-date">Not specified</span></div>
+                <div>Car Type: <span id="display-car-type">Not specified</span></div>
+                <div>Passengers: <span id="display-passengers">Not specified</span></div>
+            </div>
+
+            <div class="cab-list">
+                <!-- Cab Card 1: Economy -->
+                <div class="cab-card">
+                    <img src="https://placehold.co/128x96/ADD8E6/000000?text=Economy+Sedan" alt="Economy Sedan" class="cab-image">
+                    <div class="cab-description-block">
+                        <div class="cab-card-header">
+                            <span class="cab-type">Economy <br> <span style="font-size: 0.875rem; font-weight: 400; color: #6b7280;">Sedan</span></span>
+                            <span class="cab-price">$25 <br> <span style="font-size: 0.875rem; font-weight: 400; color: #6b7280;">Estimated fare</span></span>
+                        </div>
+                        <p class="cab-description">Affordable and reliable for everyday trips</p>
+                        <div class="cab-features">
+                            <span><i class="fas fa-user-friends"></i> 4 seats</span>
+                            <span><i class="fas fa-luggage-cart"></i> 4.2</span>
+                            <span><i class="fas fa-clock"></i> Arrives in 5-8 min</span>
+                            <span><i class="fas fa-snowflake"></i> AC</span>
+                            <span><i class="fas fa-map-marker-alt"></i> GPS</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-select-cab">Select</button>
+                </div>
+
+                <!-- Cab Card 2: Comfort -->
+                <div class="cab-card">
+                    <img src="https://placehold.co/128x96/FF6347/000000?text=Comfort+SUV" alt="Comfort SUV" class="cab-image">
+                    <div class="cab-description-block">
+                        <div class="cab-card-header">
+                            <span class="cab-type">Comfort <br> <span style="font-size: 0.875rem; font-weight: 400; color: #6b7280;">SUV</span></span>
+                            <span class="cab-price">$35 <br> <span style="font-size: 0.875rem; font-weight: 400; color: #6b7280;">Estimated fare</span></span>
+                        </div>
+                        <p class="cab-description">Extra space and comfort for longer journeys</p>
+                        <div class="cab-features">
+                            <span><i class="fas fa-user-friends"></i> 6 seats</span>
+                            <span><i class="fas fa-luggage-cart"></i> 4.5</span>
+                            <span><i class="fas fa-clock"></i> Arrives in 3-6 min</span>
+                            <span><i class="fas fa-snowflake"></i> AC</span>
+                            <span><i class="fas fa-map-marker-alt"></i> GPS</span>
+                            <span><i class="fas fa-wifi wifi-icon"></i> Wifi</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-select-cab">Select</button>
+                </div>
+
+                <!-- Cab Card 3: Premium -->
+                <div class="cab-card">
+                    <img src="https://placehold.co/128x96/90EE90/000000?text=Premium+Luxury" alt="Premium Luxury Sedan" class="cab-image">
+                    <div class="cab-description-block">
+                        <div class="cab-card-header">
+                            <span class="cab-type">Premium <br> <span style="font-size: 0.875rem; font-weight: 400; color: #6b7280;">Luxury Sedan</span></span>
+                            <span class="cab-price">$55 <br> <span style="font-size: 0.875rem; font-weight: 400; color: #6b7280;">Estimated fare</span></span>
+                        </div>
+                        <p class="cab-description">Luxury experience with premium vehicles</p>
+                        <div class="cab-features">
+                            <span><i class="fas fa-user-friends"></i> 4 seats</span>
+                            <span><i class="fas fa-luggage-cart"></i> 4.8</span>
+                            <span><i class="fas fa-clock"></i> Arrives in 4-7 min</span>
+                            <span><i class="fas fa-snowflake"></i> AC</span>
+                            <span><i class="fas fa-map-marker-alt"></i> GPS</span>
+                            <span><i class="fas fa-star interior-icon"></i> Premium Interior</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-select-cab">Select</button>
+                </div>
+
+                <!-- Cab Card 4: Family -->
+                <div class="cab-card">
+                    <img src="https://placehold.co/128x96/DDA0DD/000000?text=Family+Minivan" alt="Family Minivan" class="cab-image">
+                    <div class="cab-description-block">
+                        <div class="cab-card-header">
+                            <span class="cab-type">Family <br> <span style="font-size: 0.875rem; font-weight: 400; color: #6b7280;">Minivan</span></span>
+                            <span class="cab-price">$45 <br> <span style="font-size: 0.875rem; font-weight: 400; color: #6b7280;">Estimated fare</span></span>
+                        </div>
+                        <p class="cab-description">Perfect for large groups and families</p>
+                        <div class="cab-features">
+                            <span><i class="fas fa-user-friends"></i> 8 seats</span>
+                            <span><i class="fas fa-luggage-cart"></i> 4.4</span>
+                            <span><i class="fas fa-clock"></i> Arrives in 6-10 min</span>
+                            <span><i class="fas fa-snowflake"></i> AC</span>
+                            <span><i class="fas fa-map-marker-alt"></i> GPS</span>
+                            <span><i class="fas fa-expand-alt space-icon"></i> Extra Space</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-select-cab">Select</button>
+                </div>
+            </div>
+            <a href="book-your-cab.html" class="back-to-booking">Back to Booking</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <!-- Company Info -->
+            <div>
+                <h3 class="footer-title">CabBook</h3>
+                <p class="footer-text">Your reliable partner for comfortable and safe rides, anytime, anywhere.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="Booking.html">Book Cab</a></li>
+                    <li><a href="avaialble.html">Available Cabs</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3 class="footer-title">Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 CabBook St, Cityville, Country</p>
+                <p><i class="fas fa-phone-alt"></i> +1 (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@cabbook.com</p>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter-section-footer">
+                <h3 class="footer-title">Newsletter</h3>
+                <p class="footer-text">Subscribe to our newsletter for the latest updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email" class="newsletter-input">
+                    <button type="submit" class="newsletter-button"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 CabBook. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Custom Message Box HTML -->
+    <div id="message-box-overlay" class="message-box-overlay hidden">
+        <div class="message-box">
+            <h3 id="message-box-title"></h3>
+            <p id="message-box-text"></p>
+            <button id="message-box-close">OK</button>
+        </div>
+    </div>
+    <script>
+
+const cameFromBooking = localStorage.getItem("cameFromBooking");
+
+if (cameFromBooking !== "true") {
+    // Block cab selection
+    document.querySelectorAll(".btn-select-cab").forEach(button => {
+        button.addEventListener("click", () => {
+            alert("Please fill the booking form before selecting a cab.");
+            window.location.href = "Booking.html";
+        });
+    });
+} else {
+    // Allow normal flow
+    const booking = JSON.parse(localStorage.getItem("bookingDetails") || "{}");
+
+    document.getElementById("display-pickup").textContent = booking.pickup || 'Not specified';
+    document.getElementById("display-dropoff").textContent = booking.drop || 'Not specified';
+    document.getElementById("display-date").textContent = booking.date || 'Not specified';
+    document.getElementById("display-time").textContent = booking.time || 'Not specified';
+    document.getElementById("display-car-type").textContent = booking.carType || 'Not specified';
+    document.getElementById("display-passengers").textContent = booking.passengers || 'Not specified';
+
+    document.querySelectorAll(".btn-select-cab").forEach(button => {
+        button.addEventListener("click", () => {
+            const cabCard = button.closest(".cab-card");
+            const selectedCab = {
+                name: cabCard.querySelector(".cab-type")?.childNodes[0]?.textContent.trim(),
+                type: cabCard.querySelector(".cab-type span")?.textContent.trim(),
+                image: cabCard.querySelector("img")?.src
+            };
+            localStorage.setItem("selectedCab", JSON.stringify(selectedCab));
+            localStorage.removeItem("cameFromBooking"); // Reset flag
+            window.location.href = "details.html";
+        });
+    });
+}
+</script>
+
+</body>
+</html>

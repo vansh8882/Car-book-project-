@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Package Booking Summary</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+     body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background-color: #1a202c;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #60a5fa;
+        }
+
+        .header-buttons {
+            display: none;
+            gap: 1rem;
+        }
+
+        .btn {
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        /* Styling for anchor tags within header buttons */
+        .header-buttons .btn a {
+            color: white; /* Set text color to white */
+            text-decoration: none; /* Remove underline */
+        }
+
+        .btn-login {
+            background-color: #4b5563;
+        }
+
+        .btn-login:hover {
+            background-color: #374151;
+        }
+
+        .btn-signup {
+            background-color: #3b82f6;
+        }
+
+        .btn-signup:hover {
+            background-color: #2563eb;
+        }
+
+        .mobile-menu-button {
+            display: block;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* Mobile menu base styles */
+        .mobile-menu {
+            background-color: #1f2937;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* The 'hidden' class for toggling visibility with JavaScript */
+        .hidden {
+            display: none !important;
+        }
+
+        .mobile-menu nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu nav .nav-link,
+        .mobile-menu nav .btn {
+            width: auto;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+        /* Styling for anchor tags within mobile menu buttons */
+        .mobile-menu nav .btn a {
+            color: white;
+            text-decoration: none;
+        }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: 2rem auto;
+    }
+
+    .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .card h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      margin: 0.5rem 0;
+    }
+
+    button {
+      background-color: #2563eb;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    
+
+
+
+        /* Footer */
+        .footer {
+            background-color: #1a202c;
+            color: white;
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #60a5fa;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #60a5fa;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 0.5rem;
+        }
+
+        .footer-links li a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links li a:hover {
+            color: #60a5fa;
+        }
+
+        .contact-info p {
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info i {
+            margin-right: 0.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-top-left-radius: 0.5rem;
+            border-bottom-left-radius: 0.5rem;
+            background-color: #374151;
+            border: 1px solid #4b5563;
+            color: white;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        }
+
+        .newsletter-button {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem;
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .newsletter-button:hover {
+            background-color: #2563eb;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #6b7280;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+        }
+
+
+         @media (min-width: 768px) {
+            .header-content {
+                display: flex;
+            }
+            .nav-links {
+                display: flex;
+            }
+            .header-buttons {
+                display: flex;
+            }
+            .mobile-menu-button {
+                display: none;
+            }
+            /* Always hide on desktop, using !important for strong override */
+            .mobile-menu {
+                display: none !important;
+            }
+            .package-details-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+            .cities-grid-small {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .adventure-content-grid {
+                grid-template-columns: 2fr 1fr;
+                text-align: left;
+            }
+            .adventure-buttons {
+                flex-direction: row;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .newsletter-section-footer {
+                grid-column: span 3 / span 3;
+            }
+        }
+
+  </style>
+</head>
+<body>
+
+  
+    <!-- Header -->
+   <header class="header">
+        <div class="container header-content">
+            <div class="logo">CabBook</div>
+            <nav class="nav-links">
+                <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../Booking.html" class="nav-link">Book Cab</a>
+                <a href="../avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="../about.html" class="nav-link">About</a>
+                <a href="../contact.html" class="nav-link">Contact Us</a>
+            </nav>
+            <div class="header-buttons">
+                <button class="btn btn-login"><a href="../login.html">Login</a></button>
+                <button class="btn btn-signup"><a href="../signup.html">Sign Up</a></button>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <nav>
+                 <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../Booking.html" class="nav-link">Book Cab</a>
+                <a href="../avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="../about.html" class="nav-link">About</a>
+                <a href="../contact.html" class="nav-link">Contact Us</a><button class="btn btn-login"><a href="login.html">Login</a></button>
+                 <button class="btn btn-login"><a href="../login.html">Login</a></button>
+                <button class="btn btn-signup"><a href="../signup.html">Sign Up</a></button>
+            </nav>
+        </div>
+    </header>
+
+  <!-- Main Content -->
+  <div class="card">
+    <img id="package-image" src="" alt="Tour Image">
+    <h2 id="package-title">Loading...</h2>
+    <p><strong>Price:</strong> <span id="package-price"></span></p>
+    <p><strong>Duration:</strong> <span id="package-duration"></span></p>
+    <div id="extra-info"></div>
+
+    <button onclick="confirmBooking()">Submit</button>
+  </div>
+
+ <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <!-- Company Info -->
+            <div>
+                <h3 class="footer-title">CabBook</h3>
+                <p class="footer-text">Your reliable partner for comfortable and safe rides, anytime, anywhere.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../booking.html">Book Cab</a></li>
+                    <li><a href="../avaialble.html">Available Cabs</a></li>
+                    <li><a href="../about.html">About Us</a></li>
+                    <li><a href="../contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3 class="footer-title">Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 CabBook St, Cityville, Country</p>
+                <p><i class="fas fa-phone-alt"></i> +1 (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@cabbook.com</p>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter-section-footer">
+                <h3 class="footer-title">Newsletter</h3>
+                <p class="footer-text">Subscribe to our newsletter for the latest updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email" class="newsletter-input">
+                    <button type="submit" class="newsletter-button"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 CabBook. All rights reserved.
+        </div>
+    </footer>
+  <!-- Script -->
+  <script>
+    const packageData = JSON.parse(localStorage.getItem("selectedPackage"));
+    if (packageData) {
+      document.getElementById("package-title").textContent = packageData.title;
+      document.getElementById("package-price").textContent = packageData.price;
+      document.getElementById("package-duration").textContent = packageData.duration;
+      document.getElementById("package-image").src = packageData.image;
+    }
+
+    function confirmBooking() {
+      alert("Your booking is confirmed. We will reach you in a while.");
+      localStorage.removeItem("selectedPackage");
+      window.location.href = "../../index.html";
+    }
+ </script>
+
+
+// <script>
+//   const customData = JSON.parse(localStorage.getItem("customPackage"));
+
+//   if (customData) {
+//     document.getElementById("package-title").textContent = `${customData.origin} ➝ ${customData.destination}`;
+//     document.getElementById("package-price").textContent = `Travelers: ${customData.travelers}, Vehicle: ${customData.vehicle}`;
+//     document.getElementById("package-duration").textContent = `From ${customData.startDate} to ${customData.endDate}`;
+//     document.getElementById("package-image").src = "https://placehold.co/800x400?text=Custom+Tour";
+//   }
+
+//   function confirmBooking() {
+//     alert("Your booking is confirmed. We will reach you in a while.");
+//     localStorage.removeItem("customPackage");
+//     window.location.href = "../../index.html";
+//   }
+// </script>
+
+
+
+
+
+
+
+
+    <script>
+        // JavaScript for Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content-item');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    button.classList.add('active');
+                    document.getElementById(`tab-${button.dataset.tab}`).classList.add('active');
+                });
+            });
+        });
+    </script>
+
+  <script>
+  const customData = JSON.parse(localStorage.getItem("customPackage"));
+  const selectedPackage = JSON.parse(localStorage.getItem("selectedPackage"));
+
+  if (customData) {
+    // Show custom package form submission
+    document.getElementById("package-title").textContent = `${customData.origin} ➝ ${customData.destination}`;
+    document.getElementById("package-price").textContent = `Travelers: ${customData.travelers}, Vehicle: ${customData.vehicle}`;
+    document.getElementById("package-duration").textContent = `From ${customData.startDate} to ${customData.endDate}`;
+    document.getElementById("package-image").src = "https://placehold.co/800x400?text=Custom+Tour";
+
+    // Optional: show name/email if needed
+    if (document.getElementById("extra-info")) {
+      document.getElementById("extra-info").innerHTML = `
+        <p><strong>Name:</strong> ${customData.name}</p>
+        <p><strong>Email:</strong> ${customData.email}</p>
+        <p><strong>Phone:</strong> ${customData.phone}</p>
+        <p><strong>Special Requests:</strong> ${customData.requests}</p>
+      `;
+    }
+  } else if (selectedPackage) {
+    // Show selected pre-defined package
+    document.getElementById("package-title").textContent = selectedPackage.title;
+    document.getElementById("package-price").textContent = selectedPackage.price;
+    document.getElementById("package-duration").textContent = selectedPackage.duration;
+    document.getElementById("package-image").src = selectedPackage.image;
+  }
+
+  function confirmBooking() {
+
+    alert("Your booking is confirmed. We will reach you in a while.");
+    localStorage.removeItem("customPackage");
+    localStorage.removeItem("selectedPackage");
+    window.location.href = "../../index.html";
+  }
+</script>
+
+
+</body>
+</html>

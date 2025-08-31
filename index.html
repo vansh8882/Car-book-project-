@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CabBook - Your Reliable Ride</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            /* Equivalent to px-4 */
+        }
+
+        /* Header */
+        .header {
+            background-color: #1a202c;
+            /* gray-900 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            /* shadow-lg */
+            padding-top: 1rem;
+            /* py-4 */
+            padding-bottom: 1rem;
+
+            /* py-4 */
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            /* text-2xl */
+            font-weight: 700;
+            /* font-bold */
+            color: #60a5fa;
+            /* blue-400 */
+        }
+
+        .nav-links {
+            display: none;
+            /* hidden */
+            gap: 1.5rem;
+            /* space-x-6 */
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            /* transition duration-300 */
+        }
+
+        .nav-link:hover {
+            color: #60a5fa;
+            /* hover:text-blue-400 */
+        }
+
+        .header-buttons {
+            display: none;
+            /* hidden */
+            gap: 1rem;
+            /* space-x-4 */
+        }
+
+        .header-buttons a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn {
+            font-weight: 600;
+            /* font-semibold */
+            padding: 0.5rem 1.5rem;
+            /* py-2 px-6 */
+            border-radius: 9999px;
+            /* rounded-full */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            /* shadow-md */
+            transition: background-color 0.3s ease;
+            /* transition duration-300 */
+            color: white;
+            border: none;
+            cursor: pointer;
+            /* Removed margin-top: 10%; as it was causing issues for .btn-card */
+        }
+
+        .btn-login {
+            background-color: #4b5563;
+            /* gray-700 */
+        }
+
+        .btn-login:hover {
+            background-color: #374151;
+            /* hover:bg-gray-600 */
+        }
+
+        .btn-signup {
+            background-color: #3b82f6;
+            /* blue-500 */
+        }
+
+        .btn-signup:hover {
+            background-color: #2563eb;
+            /* hover:bg-blue-600 */
+        }
+
+        .mobile-menu-button {
+            display: block;
+            /* md:hidden */
+            color: white;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            /* text-xl */
+            cursor: pointer;
+        }
+
+        /* Mobile menu base styles - hidden by default, shown by JS toggling 'hidden' class */
+        .mobile-menu {
+            background-color: #1f2937;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            /* No 'display' property here. It will be controlled by the 'hidden' class. */
+        }
+
+        /* The 'hidden' class for toggling visibility with JavaScript */
+        .hidden {
+            display: none !important;
+            /* Ensure it overrides other display properties */
+        }
+
+        .mobile-menu nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu nav .nav-link,
+        .mobile-menu nav .btn {
+            width: auto;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-image: url('https://placehold.co/1920x800/000000/FFFFFF?text=Cityscape+Background');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: white;
+            padding-top: 8rem;
+            padding-bottom: 8rem;
+            text-align: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding-top: 4rem;
+            /* py-16 */
+            padding-bottom: 4rem;
+            /* py-16 */
+            /* Removed text-align: center from here, as it will be handled by flex/grid for hero-main-content */
+        }
+
+        .hero-main-content {
+            display: flex;
+            /* Use flexbox for horizontal layout */
+            flex-direction: column;
+            /* Stack columns on smaller screens by default */
+            align-items: center;
+            /* Center items when stacked */
+            gap: 2rem;
+            /* Gap between text and form */
+            max-width: 1000px;
+            /* Adjust max-width if needed for the combined content */
+            margin: 0 auto;
+            /* Center the main content block */
+        }
+
+        .hero-text-content {
+            text-align: center;
+            /* Center text within its column on small screens */
+            width: 100%;
+            /* Full width when stacked */
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            /* text-5xl */
+            font-weight: 800;
+            /* font-extrabold */
+            line-height: 1.25;
+            /* leading-tight */
+            margin-bottom: 1.5rem;
+            /* mb-6 */
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            /* text-xl */
+            margin-bottom: 2.5rem;
+            /* mb-10 */
+            animation: fadeIn 1s ease-in-out 0.3s;
+            /* animation-delay-300 */
+        }
+
+        .booking-form {
+            background-color: white;
+            padding: 1.5rem;
+            /* p-6 */
+            border-radius: 0.75rem;
+            /* rounded-xl */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            /* shadow-2xl */
+            width: 100%;
+            /* Full width when stacked */
+            max-width: 500px;
+            /* Limit form width even when stacked */
+            animation: fadeIn 1s ease-in-out 0.5s;
+            /* animation-delay-500 */
+        }
+
+        /* Form title styling */
+        .form-title {
+            font-size: 1.75rem;
+            /* text-3xl */
+            font-weight: 600;
+            /* font-semibold */
+            color: #1a202c;
+            /* gray-900 */
+            margin-bottom: 2rem;
+            /* mb-8 */
+            text-align: center;
+        }
+
+        /* Updated form-grid for vertical stacking of individual fields/groups */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Always single column for main grid */
+            gap: 1.5rem;
+            /* gap-6 between rows */
+            margin-bottom: 2rem;
+            /* mb-8 */
+        }
+
+        /* Styling for input fields with icons */
+        .form-field-wrapper {
+            position: relative;
+            display: flex;
+            /* Use flex to align icon and input */
+            align-items: center;
+            border: 1px solid #d1d5db;
+            /* border border-gray-300 */
+            border-radius: 0.5rem;
+            /* rounded-lg */
+            background-color: #f9fafb;
+            /* gray-50 */
+            padding-left: 1rem;
+            /* Space for icon */
+        }
+
+        .form-field-wrapper .form-icon {
+            color: #6b7280;
+            /* gray-500 */
+            margin-right: 0.75rem;
+            /* space between icon and input */
+            font-size: 1.125rem;
+            /* text-lg */
+        }
+
+        .form-label {
+            display: none;
+            /* Hide label as placeholder and icon provide context */
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 0;
+            /* Adjust padding as icon takes left space */
+            border: none;
+            /* Remove default input border */
+            background-color: transparent;
+            /* Make input background transparent */
+        }
+
+        .form-input:focus {
+            outline: none;
+            /* Box shadow for focus effect on the wrapper instead of input */
+        }
+
+        /* Focus style for the entire wrapper */
+        .form-field-wrapper:focus-within {
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+            /* focus:ring-2 focus:ring-blue-400 input-focus-ring */
+            border-color: #3b82f6;
+            /* blue-500 */
+        }
+
+        /* New style for the date and time group */
+        .date-time-group {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* Stack on small screens */
+            gap: 1.5rem;
+            /* Gap between date and time fields */
+        }
+
+        .btn-search-cab {
+            background-color: #1a202c;
+            /* gray-900 */
+            color: white;
+            font-weight: 700;
+            /* font-bold */
+            padding: 0.75rem 2rem;
+            /* py-3 px-8 */
+            border-radius: 9999px;
+            /* rounded-full */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            /* shadow-lg */
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            /* transition duration-300 transform */
+            width: 100%;
+            /* Make button span full width */
+        }
+
+        .btn-search-cab:hover {
+            background-color: #2d3748;
+            /* hover:bg-gray-800 */
+            transform: scale(1.05);
+            /* hover:scale-105 */
+        }
+
+        /* Sections General */
+        section {
+            padding-top: 4rem;
+            /* py-16 */
+            padding-bottom: 4rem;
+            /* py-16 */
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            /* text-4xl */
+            font-weight: 700;
+            /* font-bold */
+            margin-bottom: 3rem;
+            /* mb-12 */
+            color: #1a202c;
+            /* gray-900 */
+            text-align: center;
+            /* Ensure titles are centered */
+        }
+
+        .card-grid {
+            display: grid;
+            /* Updated to auto-fit for horizontal layout on larger screens */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            /* gap-8 */
+        }
+
+        .card {
+            background-color: white;
+            /* bg-white for rides/cities, bg-gray-50 for why-us/packages/speciality */
+            border-radius: 0.75rem;
+            /* rounded-xl */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            /* shadow-md */
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            /* card-hover-effect */
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 12rem;
+            /* h-48 */
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            /* p-6 */
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            /* text-2xl */
+            font-weight: 600;
+            /* font-semibold */
+            margin-bottom: 0.5rem;
+            /* mb-2 */
+            color: #1a202c;
+            /* gray-900 */
+        }
+
+        .card-description {
+            color: #4b5563;
+            /* gray-600 */
+            margin-bottom: 1rem;
+            /* mb-4 */
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            /* mb-4 */
+        }
+
+        .card-price {
+            font-size: 1.25rem;
+            /* text-xl */
+            font-weight: 700;
+            /* font-bold */
+            color: #2563eb;
+            /* blue-600 */
+        }
+
+        .card-seats {
+            color: #6b7280;
+            /* gray-500 */
+        }
+
+        .btn-card {
+            /* Removed width: 100%; to allow it to shrink */
+            width: fit-content;
+            /* Make the button only as wide as its content */
+            background-color: #3b82f6;
+            /* blue-500 */
+            color: white;
+            font-weight: 600;
+            /* font-semibold */
+            padding-top: 0.75rem;
+            /* py-3 */
+            padding-bottom: 0.75rem;
+            /* py-3 */
+            border-radius: 0.5rem;
+            /* rounded-lg */
+            transition: background-color 0.3s ease;
+            /* transition duration-300 */
+            display: flex;
+            /* Use flex to center text horizontally */
+            justify-content: center;
+            /* Center text horizontally */
+            align-items: center;
+            /* Center text vertically */
+            border: none;
+            /* Ensure no default border from anchor tag */
+            cursor: pointer;
+            /* Indicate it's clickable */
+            text-decoration: none;
+            /* Remove underline from anchor tag */
+            margin: 1.5rem auto 0 auto;
+            /* Center the button horizontally with auto margins */
+        }
+
+
+        .card a {
+            text-decoration: none;
+
+        }
+
+        .btn-card:hover {
+            background-color: #2563eb;
+            /* hover:bg-blue-600 */
+        }
+
+        /* Styling for the "Explore More" buttons */
+        .btn-explore-more {
+            display: block;
+            /* Changed from inline-block to block */
+            margin: 2.5rem auto 0 auto;
+            /* Center the button horizontally with auto margins */
+            background-color: #3b82f6;
+            /* blue-500 */
+            color: white;
+            font-weight: 600;
+            /* font-semibold */
+            padding: 0.75rem 2rem;
+            /* py-3 px-8 */
+            border-radius: 9999px;
+            /* rounded-full */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            /* shadow-md */
+            transition: background-color 0.3s ease;
+            /* transition duration-300 */
+            width: fit-content;
+            /* Adjust width to content */
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-explore-more:hover {
+            background-color: #2563eb;
+            /* hover:bg-blue-600 */
+        }
+
+        /* Removed .btn { margin-top: 10%; } as it was causing issues */
+
+        /* Why Choose CabBook? Specific */
+        #why-us {
+            background-color: white;
+        }
+
+        #why-us .card {
+            background-color: #f9fafb;
+            /* gray-50 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #why-us .card i {
+            font-size: 3rem;
+            /* text-5xl */
+            color: #3b82f6;
+            /* blue-500 */
+            margin-bottom: 1rem;
+            /* mb-4 */
+        }
+
+        /* About CabBook Section */
+        #about {
+            background-color: #f3f4f6;
+            /* gray-100 */
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            /* grid-cols-1 by default (mobile) */
+            gap: 3rem;
+            /* gap-12 */
+            align-items: center;
+            text-align: left;
+        }
+
+        .about-text-block {
+            /* New class for the text container */
+            color: #374151;
+            /* gray-700 */
+            line-height: 1.625;
+            /* leading-relaxed */
+        }
+
+        .about-text {
+            margin-bottom: 1rem;
+            /* mb-4 */
+        }
+
+        .about-list {
+            list-style-type: disc;
+            list-style-position: inside;
+            color: #374151;
+            /* gray-700 */
+            margin-top: 0.5rem;
+            /* space-y-2 */
+        }
+
+        .about-image {
+            border-radius: 0.75rem;
+            /* rounded-xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            /* shadow-lg */
+            width: 100%;
+        }
+
+        /* Our Speciality Section */
+        #our-speciality {
+            background-color: #f3f4f6;
+            /* Changed from white to gray-100 for consistency */
+        }
+
+        #our-speciality .card {
+            background-color: white;
+            /* Changed from gray-50 to white for consistency */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            /* Added padding to the card content */
+        }
+
+        #our-speciality .card i {
+            font-size: 3rem;
+            /* text-5xl */
+            color: #3b82f6;
+            /* blue-500 */
+            margin-bottom: 1rem;
+            /* mb-4 */
+        }
+
+        /* Ensure cards are centered within their grid cells */
+        #our-speciality .card-grid {
+            justify-items: center;
+        }
+
+
+        /* Footer */
+        .footer {
+            background-color: #1a202c;
+            /* gray-900 */
+            color: white;
+            padding-top: 3rem;
+            /* py-12 */
+            padding-bottom: 3rem;
+            /* py-12 */
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #60a5fa;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #60a5fa;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 0.5rem;
+        }
+
+        .footer-links li a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links li a:hover {
+            color: #60a5fa;
+        }
+
+        .contact-info p {
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info i {
+            margin-right: 0.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-top-left-radius: 0.5rem;
+            border-bottom-left-radius: 0.5rem;
+            background-color: #374151;
+            border: 1px solid #4b5563;
+            color: white;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        }
+
+        .newsletter-button {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem;
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .newsletter-button:hover {
+            background-color: #2563eb;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #6b7280;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+        }
+
+        /* Animations */
+        .animate-fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Styles (Media Queries) */
+
+        /* Medium screens (md) - 768px and up */
+        @media (min-width: 768px) {
+            .header-content {
+                display: flex;
+            }
+
+            .nav-links {
+                display: flex;
+            }
+
+            .header-buttons {
+                display: flex;
+            }
+
+            .mobile-menu-button {
+                display: none;
+                /* Hide button on larger screens */
+            }
+
+            /* Always hide mobile menu on desktop, using !important for strong override */
+            .mobile-menu {
+                display: none !important;
+            }
+
+            /* Ensure card grids display multiple columns on medium screens */
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .newsletter-section-footer {
+                grid-column: span 3 / span 3;
+            }
+
+            /* About section content to display in two columns */
+            #about .about-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Hero section main content to display in two columns */
+            .hero-main-content {
+                flex-direction: row;
+                /* Make them side-by-side on medium screens and up */
+                justify-content: space-between;
+                /* Distribute space */
+                align-items: flex-start;
+                /* Align items to the top */
+                text-align: left;
+                /* Align text to left in its column */
+            }
+
+            .hero-text-content {
+                flex: 1;
+                /* Take equal space */
+                text-align: left;
+                /* Align text to left in its column */
+                padding-right: 2rem;
+                /* Add some spacing between text and form */
+            }
+
+            .booking-form {
+                flex: 1;
+                /* Take equal space */
+                max-width: none;
+                /* Remove max-width when side-by-side to allow flex to control it */
+            }
+
+            /* Date and time fields side-by-side on medium screens and up */
+            .date-time-group {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Large screens (lg) - 1024px and up */
+        @media (min-width: 1024px) {
+
+            /* No change to form-grid here, as it's already 1fr and date-time-group handles its own grid */
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+                /* 3 columns for larger screens */
+            }
+
+            #why-us .card-grid {
+                grid-template-columns: repeat(4, 1fr);
+                /* 4 columns for why-us section on large screens */
+            }
+
+            #our-speciality .card-grid {
+                grid-template-columns: repeat(4, 1fr);
+                /* 4 columns for our-speciality section on large screens */
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .newsletter-section-footer {
+                grid-column: span 1 / span 1;
+            }
+        }
+
+        /* Specific styles for Popular Cities section spacing */
+        /* .card-content.city-card-content {
+            /* Removed flex properties to simplify layout and prevent clipping */
+        /* display: flex; */
+        /* flex-direction: column; */
+        /* justify-content: space-between; */
+        /* height: 100%; */
+        /* } */
+
+        .card-content.city-card-content>div {
+            margin-bottom: 0.5rem;
+            /* Adjusted margin to prevent double spacing with new button margin */
+        }
+
+        /* Adjust card-description margin to avoid double spacing */
+        .card-content.city-card-content .card-description {
+            margin-bottom: 0.5rem;
+            /* Reduced margin to prevent excessive space with new div margin */
+        }
+
+        /* New styles for the package section card based on screenshot */
+        .package-price-display {
+            font-size: 1.25rem;
+            /* Similar to card-price */
+            font-weight: 700;
+            color: #60a5fa;
+            /* Orange color from the screenshot */
+            margin-bottom: 1rem;
+            /* Space below price */
+            text-align: left;
+            /* Align left as per screenshot */
+        }
+
+        #packages a {
+            color: #ffffff;
+            /* Orange color from the screenshot */
+            text-decoration: none;
+        }
+
+        .package-details-list {
+            text-align: left;
+            /* Align details to the left */
+            margin-bottom: 1.5rem;
+            /* Space before button */
+        }
+
+        .package-details-list p {
+            color: #4b5563;
+            /* Gray-600 */
+            margin-bottom: 0.5rem;
+            /* Space between detail lines */
+            font-size: 1rem;
+        }
+
+        .package-details-list p:last-child {
+            margin-bottom: 0;
+            /* No margin after last detail line */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">CabBook</div>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="compenents/booking.html" class="nav-link">Book Cab</a>
+                <a href="compenents/avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="compenents/about.html" class="nav-link">About</a>
+                <a href="compenents/contact.html" class="nav-link">Contact Us</a>
+            </nav>
+            <div class="header-buttons">
+                <a href="compenents/login.html"><button class="btn btn-login">Login</button></a>
+                <a href="compenents/signup.html"><button class="btn btn-signup">Sign Up</button></a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <nav>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="compenents/booking.html" class="nav-link">Book Cab</a>
+                <a href="compenents/avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="compenents/about.html" class="nav-link">About</a>
+                <a href="compenents/contact.html" class="nav-link">Contact Us</a>
+                <a href="compenents/login.html"><button class="btn btn-login">Login</button></a>
+                <a href="compenents/signup.html"><button class="btn btn-signup">Sign Up</button></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-main-content"> <!-- New container for two columns -->
+                <div class="hero-text-content"> <!-- Left column for text/quote -->
+                    <h1 class="hero-title animate-fade-in">Your Reliable Ride,<br>Anytime, Anywhere</h1>
+                    <p class="hero-subtitle animate-fade-in">Book cab Anywhere From Delhi and Delhi NCR</p>
+                </div>
+
+                <!-- Booking Form (Right column for form) -->
+                <div class="booking-form animate-fade-in">
+                    <h3 class="form-title">Quick Booking</h3>
+                    <form action="compenents/booking.html" method="GET">
+                        <div class="form-grid">
+                            <div class="form-field-wrapper">
+                                <i class="fas fa-map-marker-alt form-icon"></i>
+                                <label for="pickup-location" class="form-label">Pickup Location</label>
+                                <input type="text" id="pickup-location" name="pickup" placeholder="Pickup location"
+                                    class="form-input">
+                            </div>
+                            <div class="form-field-wrapper">
+                                <i class="fas fa-map-marker-alt form-icon"></i>
+                                <label for="dropoff-location" class="form-label">Drop-off Location</label>
+                                <input type="text" id="dropoff-location" name="dropoff" placeholder="Drop-off location"
+                                    class="form-input">
+                            </div>
+                            <div class="date-time-group"> <!-- Wrapper for date and time fields -->
+                                <div class="form-field-wrapper">
+                                    <i class="fas fa-calendar-alt form-icon"></i>
+                                    <label for="date" class="form-label">Date</label>
+                                    <input type="text" id="date" name="date" placeholder="dd-mm-yyyy"
+                                        onfocus="(this.type='date')" onblur="(this.type='text')" class="form-input">
+                                </div>
+                                <div class="form-field-wrapper">
+                                    <i class="fas fa-clock form-icon"></i>
+                                    <label for="time" class="form-label">Time</label>
+                                    <input type="text" id="time" name="time" placeholder="--:--"
+                                        onfocus="(this.type='time')" onblur="(this.type='text')" class="form-input">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-search-cab">Find Available Cabs</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose CabBook? Section -->
+    <section id="why-us" class="scroll-reveal">
+        <div class="container text-center">
+            <h2 class="section-title">Why Choose CabBook?</h2>
+            <div class="card-grid">
+                <div class="card animate-slide-in-left">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3 class="card-title">Safe & Secure</h3>
+                    <p class="card-description">Your safety is our top priority with verified drivers.</p>
+                </div>
+                <div class="card animate-slide-in-left">
+                    <i class="fas fa-clock"></i>
+                    <h3 class="card-title">24/7 Support</h3>
+                    <p class="card-description">Always available customer support for your queries.</p>
+                </div>
+                <div class="card animate-slide-in-right">
+                    <i class="fas fa-star"></i>
+                    <h3 class="card-title">Top-Rated Drivers</h3>
+                    <p class="card-description">Experienced and highly-rated drivers for a comfortable ride.</p>
+                </div>
+                <div class="card animate-slide-in-right">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3 class="card-title">Affordable Fares</h3>
+                    <p class="card-description">Competitive pricing with no hidden charges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Choose Your Ride Section -->
+    <section id="rides" class="bg-gray-100 scroll-reveal">
+        <div class="container text-center">
+            <h2 class="section-title">Choose Your Ride</h2>
+            <div class="card-grid">
+                <!-- Swift Dzire Card -->
+                <div class="card animate-fade-in">
+                    <img src="image/cars/dezire.avif" alt="Swift Dzire Car" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Swift Dzire</h3>
+                        <p class="card-description">A comfortable and fuel-efficient compact sedan, ideal for city
+                            commutes and short trips.</p>
+                        <div class="card-footer">
+                            <span class="card-price">Rs.10 Per/km</span>
+                            <span class="card-seats">Seats: 4</span>
+                        </div>
+                        <!-- In index.html, update each Book Now button like this: -->
+<button class="btn-card btn" 
+        onclick="window.location.href='compenents/booking.html?from=ridecard&carName=Swift Dzire&carType=mini&carPrice=Rs.10 Per/km&carImage=image/cars/dezire.avif&carSeats=4'">
+    Book Now
+</button>
+
+
+                    </div>
+                </div>
+                <!-- Innova Card -->
+                <div class="card animate-fade-in">
+                    <img src="image/cars/innova.png" alt="Toyota Innova Car" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Toyota Innova</h3>
+                        <p class="card-description">Spacious and robust, perfect for families, groups, or long-distance
+                            travel with ample luggage space.</p>
+                        <div class="card-footer">
+                            <span class="card-price">Rs..18 Per/km</span>
+                            <span class="card-seats">Seats: 6-7</span>
+                        </div>
+                        <!-- In index.html, update each Book Now button like this: -->
+                        <button class="btn-card btn"
+                            onclick="window.location.href='compenents/booking.html?from=ridecard&carName=Innova&carType=SUVi&carPrice=Rs.18 Per/km&carImage=image/cars/innova.png&carSeats=6'">
+                            Book Now
+                        </button>
+
+
+                    </div>
+                </div>
+                <!-- Honda Amaze Card -->
+                <div class="card animate-fade-in">
+                    <img src="image/cars/honda amze.avif" alt="Honda Amaze Car" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Honda Amaze</h3>
+                        <p class="card-description">A stylish and economical sedan, great for daily rides and
+                            comfortable for small groups.</p>
+                        <div class="card-footer">
+                            <span class="card-price">Rs.10 Per/km</span>
+                            <span class="card-seats">Seats: 4</span>
+                        </div>
+                        <!-- In index.html, update each Book Now button like this: -->
+                        <button class="btn-card btn"
+                            onclick="window.location.href='compenents/booking.html?from=ridecard&carName=Honda amaze&carType=Sadan&carPrice=Rs.10 Per/km&carImage=image/cars/honda amze.avif&carSeats=4'">
+                            Book Now
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+
+    <!-- Car Packages Section -->
+    <section id="packages" class="scroll-reveal">
+        <div class="container text-center">
+            <h2 class="section-title">Car Packages</h2>
+            <div class="card-grid">
+                <!-- Package Card: Delhi - Shimla -->
+                <div class="card animate-fade-in">
+                    <img src="image/delhi to shimla.jpg" alt="Delhi - Shimla Tour Package" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Delhi - Shimla</h3>
+                        <p class="package-price-display">₹ Rs 12,240</p>
+                        <div class="package-details-list">
+                            <p>Round Trip</p>
+                            <p>3 Days / 2 Nights</p>
+                            <p>Delhi Shimla Delhi</p>
+                        </div>
+                        <a href="compenents/package/delhi-shimla.html"> <button class="btn btn-card">MORE</button></a>
+                    </div>
+                </div>
+                <!-- Package Card: Mumbai - Goa -->
+                <div class="card animate-fade-in">
+                    <img src="image/mumbai to goa.jpg" alt="Mumbai - Goa Tour Package" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Delhi - Mumbai</h3>
+                        <p class="package-price-display">₹ Rs 15,000</p>
+                        <div class="package-details-list">
+                            <p>Round Trip</p>
+                            <p>4 Days / 3 Nights</p>
+                            <p>Mumbai Goa Mumbai</p>
+                        </div>
+                        <a href="compenents/package/mumbai-goa.html"><button class="btn btn-card">MORE</button></a>
+                    </div>
+                </div>
+                <!-- Package Card: Bangalore - Mysore -->
+                <div class="card animate-fade-in">
+                    <img src="image/Mysore_palace_night.jpg" alt="Bangalore - Mysore Tour Package" class="card-image">
+                    <div class="card-content">
+                        <h3 class="card-title">Create Custom Packege</h3>
+                        <p class="package-price-display">Create your package</p>
+                        <div class="package-details-list">
+                            <p>Round Trip</p>
+                            <p>N/A</p>
+                            <p>N/A</p>
+                        </div>
+                        <a href="compenents/package/custom.html"><button class="btn btn-card">MORE</button></a>
+                    </div>
+                </div>
+            </div>
+            <!-- <button class="btn btn-explore-more">Explore More Packages</button> -->
+        </div>
+    </section>
+
+    <!-- About CabBook Section -->
+    <section id="about" class="bg-gray-100 scroll-reveal">
+        <div class="container">
+            <h2 class="section-title">About CabBook</h2>
+            <div class="about-content">
+                <div class="about-text-block animate-slide-in-left">
+                    <p class="about-text">
+                        CabBook is a leading online platform dedicated to providing seamless and reliable cab booking
+                        services. Our mission is to connect passengers with professional drivers, ensuring safe,
+                        comfortable, and efficient travel experiences.
+                    </p>
+                    <p class="about-text">
+                        With a user-friendly interface, transparent pricing, and 24/7 customer support, we strive to
+                        make every journey a pleasant one. Whether you need a quick ride across town, an airport
+                        transfer, or a full-day city tour, CabBook has you covered.
+                    </p>
+                    <ul class="about-list">
+                        <li>Verified and experienced drivers</li>
+                        <li>Wide range of vehicles to choose from</li>
+                        <li>Real-time tracking and estimated arrival times</li>
+                        <li>Secure payment options</li>
+                    </ul>
+                </div>
+                <div class="animate-slide-in-right">
+                    <img src="image/about us.png" alt="CabBook Statistics" class="about-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Speciality Section -->
+    <section class="scroll-reveal" id="our-speciality">
+        <div class="container text-center">
+            <h2 class="section-title">Our Speciality</h2>
+            <div class="card-grid">
+                <div class="card animate-fade-in">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3 class="card-title">GPS Tracking</h3>
+                    <p class="caconst params = new URLSearchParams(window.location.search);
+console.log(params.get(" username")); rd-description">Track your ride in real-time for peace of mind.</p>
+                </div>
+                <div class="card animate-fade-in">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3 class="card-title">Easy Booking</h3>
+                    <p class="card-description">Book a cab effortlessly through our app or website.</p>
+                </div>
+                <div class="card animate-fade-in">
+                    <i class="fas fa-headset"></i>
+                    <h3 class="card-title">Dedicated Support</h3>
+                    <p class="card-description">Our support team is always ready to assist you.</p>
+                </div>
+                <div class="card animate-fade-in">
+                    <i class="fas fa-wallet"></i>
+                    <h3 class="card-title">Multiple Payments</h3>
+                    <p class="card-description">Pay with ease using various secure payment methods.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <!-- Company Info -->
+            <div>
+                <h3 class="footer-title">CabBook</h3>
+                <p class="footer-text">Your reliable partner for comfortable and safe rides, anytime, anywhere.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="compenents/booking.html">Book Cab</a></li>
+                    <li><a href="compenents/avaialble.html">Available Cabs</a></li>
+                    <li><a href="compenents/about.html">About Us</a></li>
+                    <li><a href="compenents/contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3 class="footer-title">Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 CabBook St, Cityville, Country</p>
+                <p><i class="fas fa-phone-alt"></i> +1 (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@cabbook.com</p>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter-section-footer">
+                <h3 class="footer-title">Newsletter</h3>
+                <p class="footer-text">Subscribe to our newsletter for the latest updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email" class="newsletter-input">
+                    <button type="submit" class="newsletter-button"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 CabBook. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // JavaScript for Scroll Reveal Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+
+            const observerOptions = {
+                root: null, // relative to the viewport
+                rootMargin: '0px',
+                threshold: 0.1 // 10% of the element must be visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, observerOptions);
+
+            scrollRevealElements.forEach(el => {
+                observer.observe(el);
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu after clicking a link
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+    </script>
+
+    <!-- JavaScript for Book Now Buttons -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // All Book Now buttons
+            document.querySelectorAll("#btn-card").forEach(button => {
+                button.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    // Redirect to Booking page with ?from=ridecard
+                    window.location.href = "compenents/Booking.html?from=ridecard";
+                });
+            });
+        });
+    </script>
+
+
+
+
+    <!-- JavaScript for Select Cab Button -->
+    <!-- <script>
+        document.querySelectorAll(".book-now").forEach(button => {
+            button.addEventListener("click", () => {
+                const cab = {
+                    name: button.dataset.name,
+                    type: button.dataset.type,
+                    price: button.dataset.price,
+                    image: button.dataset.image
+                };
+
+                localStorage.setItem("selectedCab", JSON.stringify(cab));
+                window.location.href = `compenents/booking.html?from=ridecard`;
+            });
+        });
+    </script> -->
+
+</body>
+
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CabBook - Login</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background-color: #1a202c;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #60a5fa;
+        }
+
+        .header-buttons {
+            display: none;
+            gap: 1rem;
+        }
+
+        .btn {
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Styling for anchor tags within header buttons */
+        .header-buttons .btn a {
+            color: white;
+            /* Set text color to white */
+            text-decoration: none;
+            /* Remove underline */
+        }
+
+        .btn-login {
+            background-color: #4b5563;
+        }
+
+        .btn-login:hover {
+            background-color: #374151;
+        }
+
+        .btn-signup {
+            background-color: #3b82f6;
+        }
+
+        .btn-signup:hover {
+            background-color: #2563eb;
+        }
+
+        .mobile-menu-button {
+            display: block;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* Mobile menu base styles - hidden by default, shown by JS toggling 'hidden' class */
+        .mobile-menu {
+            background-color: #1f2937;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            /* No 'display' property here. It will be controlled by the 'hidden' class. */
+        }
+
+        /* The 'hidden' class for toggling visibility with JavaScript */
+        .hidden {
+            display: none !important;
+            /* Ensure it overrides other display properties */
+        }
+
+        .mobile-menu nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu nav .nav-link,
+        .mobile-menu nav .btn {
+            width: auto;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Styling for anchor tags within mobile menu buttons */
+        .mobile-menu nav .btn a {
+            color: white;
+            /* Set text color to white */
+            text-decoration: none;
+            /* Remove underline */
+        }
+
+        /* Page Specific Styles */
+        .page-section {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .page-subtitle {
+            font-size: 1.125rem;
+            color: #4b5563;
+            margin-bottom: 2.5rem;
+        }
+
+        .login-card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            max-width: 28rem;
+            /* max-w-sm */
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            box-sizing: border-box;
+        }
+
+        .form-group input[type="email"]:focus,
+        .form-group input[type="password"]:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        }
+
+        .password-input-group {
+            position: relative;
+        }
+
+        .password-input-group input {
+            padding-right: 2.5rem;
+            /* Space for the eye icon */
+        }
+
+        .password-input-group .toggle-password {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: 400;
+            color: #4b5563;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+        .forgot-password {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .btn-sign-in {
+            background-color: #1a202c;
+            color: white;
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-sign-in:hover {
+            background-color: #2d3748;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            color: #4b5563;
+        }
+
+        .signup-link a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .demo-credentials-card {
+            background-color: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            max-width: 28rem;
+            margin: 1.5rem auto 0 auto;
+            text-align: left;
+        }
+
+        .demo-credentials-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-credentials-card p {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-bottom: 0.25rem;
+        }
+
+        .back-to-home {
+            display: block;
+            text-align: center;
+            margin-top: 2rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-to-home:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a202c;
+            color: white;
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #60a5fa;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #60a5fa;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 0.5rem;
+        }
+
+        .footer-links li a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links li a:hover {
+            color: #60a5fa;
+        }
+
+        .contact-info p {
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info i {
+            margin-right: 0.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-top-left-radius: 0.5rem;
+            border-bottom-left-radius: 0.5rem;
+            background-color: #374151;
+            border: 1px solid #4b5563;
+            color: white;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        }
+
+        .newsletter-button {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem;
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .newsletter-button:hover {
+            background-color: #2563eb;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #6b7280;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+        }
+
+        /* Responsive Styles (Media Queries) */
+        @media (min-width: 768px) {
+            .header-content {
+                display: flex;
+            }
+
+            .nav-links {
+                display: flex;
+            }
+
+            .header-buttons {
+                display: flex;
+            }
+
+            .mobile-menu-button {
+                display: none;
+            }
+
+            /* Always hide on desktop, using !important for strong override */
+            .mobile-menu {
+                display: none !important;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .newsletter-section-footer {
+                grid-column: span 3 / span 3;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .newsletter-section-footer {
+                grid-column: span 1 / span 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">CabBook</div>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="booking.html" class="nav-link">Book Cab</a>
+                <a href="avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+            </nav>
+            <div class="header-buttons">
+                <!-- <button class="btn btn-login"><a href="login.html">Login</a></button> -->
+                <a href="signup.html"><button class="btn btn-signup">Sign Up</button></a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <!-- Added 'hidden' class by default, JavaScript will toggle this -->
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <nav>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="book-your-cab.html" class="nav-link">Book Cab</a>
+                <a href="available-cabs.html" class="nav-link">Available Cabs</a>
+                <a href="about-us.html" class="nav-link">About</a>
+                <a href="contact-us.html" class="nav-link">Contact Us</a>
+                <button class="btn btn-login"><a href="login.html">Login</a></button>
+                <button class="btn btn-signup"><a href="create-account.html">Sign Up</a></button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-section">
+        <div class="container">
+            <h1 class="page-title">Welcome Back</h1>
+            <p class="page-subtitle">Sign in to your CabBook account</p>
+
+            <div class="login-card">
+                <form>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="your.email@example.com">
+                    </div>
+                    <div class="form-group password-input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password">
+                        <span class="toggle-password" onclick="togglePasswordVisibility('password')"><i
+                                class="fas fa-eye"></i></span>
+                    </div>
+                    <div class="checkbox-group">
+                        <label>
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-sign-in">Sign In</button>
+                </form>
+                <p class="signup-link">Don't have an account? <a href="signup.html">Sign up here</a></p>
+            </div>
+
+            <div class="demo-credentials-card">
+                <h3>Demo Credentials</h3>
+                <p>Email: demo@cabbook.com</p>
+                <p>Password: demo123</p>
+            </div>
+
+            <a href="../index.html" class="back-to-home">Back to Home</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <!-- Company Info -->
+            <div>
+                <h3 class="footer-title">CabBook</h3>
+                <p class="footer-text">Your reliable partner for comfortable and safe rides, anytime, anywhere.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul>
+                    <li> <a href="../index.html" class="nav-link">Home</a></li>
+                    <li> <a href="booking.html" class="nav-link">Book Cab</a></li>
+                    <li> <a href="avaialble.html" class="nav-link">Available Cabs</a></li>
+                    <li> <a href="about.html" class="nav-link">About Us</a></li>
+                    <li> <a href="contact.html" class="nav-link">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3 class="footer-title">Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 CabBook St, Cityville, Country</p>
+                <p><i class="fas fa-phone-alt"></i> +1 (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@cabbook.com</p>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter-section-footer">
+                <h3 class="footer-title">Newsletter</h3>
+                <p class="footer-text">Subscribe to our newsletter for the latest updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email" class="newsletter-input">
+                    <button type="submit" class="newsletter-button"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 CabBook. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function togglePasswordVisibility(id) {
+            const passwordInput = document.getElementById(id);
+            const icon = passwordInput.nextElementSibling.querySelector('i');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+    </script>
+</body>
+
+</html>

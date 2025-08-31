@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CabBook - Book Your Cab</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background-color: #1a202c;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #60a5fa;
+        }
+
+        .header-buttons {
+            display: none;
+            gap: 1rem;
+        }
+
+        .btn {
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-login {
+            background-color: #4b5563;
+        }
+
+        .btn-login:hover {
+            background-color: #374151;
+        }
+
+        .btn-signup {
+            background-color: #3b82f6;
+        }
+
+        .btn-signup:hover {
+            background-color: #2563eb;
+        }
+
+        .mobile-menu-button {
+            display: block;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* Mobile menu base styles */
+        .mobile-menu {
+            background-color: #1f2937;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            display: flex; /* Ensure it's a flex container for vertical layout */
+            flex-direction: column; /* Arrange items vertically */
+            align-items: center; /* Center items horizontally */
+        }
+
+        /* The 'hidden' class for toggling visibility with JavaScript */
+        .hidden {
+            display: none !important; /* Ensure it overrides other display properties */
+        }
+
+        .mobile-menu nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu nav .nav-link,
+        .mobile-menu nav .btn {
+            width: auto;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Page Specific Styles */
+        .page-section {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .page-subtitle {
+            font-size: 1.125rem;
+            color: #4b5563;
+            margin-bottom: 2.5rem;
+        }
+
+        .form-card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            max-width: 40rem;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group input[type="time"],
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            box-sizing: border-box; /* Ensures padding doesn't increase width */
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="date"]:focus,
+        .form-group input[type="time"]:focus,
+        .form-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row > div {
+            flex: 1;
+        }
+
+        .booking-info-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            max-width: 40rem;
+            margin: 2rem auto 0 auto;
+            text-align: left;
+        }
+
+        .booking-info-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .booking-info-card ul {
+            list-style: disc;
+            list-style-position: inside;
+            color: #4b5563;
+            padding-left: 0;
+        }
+
+        .booking-info-card ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-find-cabs {
+            background-color: #1a202c; /* Dark button */
+            color: white;
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-find-cabs:hover {
+            background-color: #2d3748;
+        }
+
+        .back-to-home {
+            display: block;
+            text-align: center;
+            margin-top: 2rem;
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-to-home:hover {
+            text-decoration: underline;
+        }
+
+        /* Custom Alert/Message Box Styles */
+        .message-box-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .message-box {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .message-box h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+
+        .message-box p {
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+
+        .message-box button {
+            background-color: #3b82f6;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .message-box button:hover {
+            background-color: #2563eb;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a202c;
+            color: white;
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #60a5fa;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #60a5fa;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 0.5rem;
+        }
+
+        .footer-links li a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links li a:hover {
+            color: #60a5fa;
+        }
+
+        .contact-info p {
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info i {
+            margin-right: 0.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-top-left-radius: 0.5rem;
+            border-bottom-left-radius: 0.5rem;
+            background-color: #374151;
+            border: 1px solid #4b5563;
+            color: white;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        }
+
+        .newsletter-button {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem;
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .newsletter-button:hover {
+            background-color: #2563eb;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #6b7280;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+        }
+
+        /* Responsive Styles (Media Queries) */
+        @media (min-width: 768px) {
+            .header-content {
+                display: flex;
+            }
+            .nav-links {
+                display: flex;
+            }
+            .header-buttons {
+                display: flex;
+            }
+            .mobile-menu-button {
+                display: none;
+            }
+            /* Always hide on desktop, using !important for strong override */
+            .mobile-menu {
+                display: none !important;
+            }
+            .form-row {
+                flex-direction: row;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .newsletter-section-footer {
+                grid-column: span 3 / span 3;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .newsletter-section-footer {
+                grid-column: span 1 / span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">CabBook</div>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="booking.html" class="nav-link">Book Cab</a>
+                <a href="avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+            </nav>
+            <div class="header-buttons">
+                <a href="login.html"><button class="btn btn-login">Login</button></a>
+               <a href="signup.html"><button class="btn btn-signup">Sign Up</button></a> 
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <!-- Added 'hidden' class by default, JavaScript will toggle this -->
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <nav>
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="booking.html" class="nav-link">Book Cab</a>
+                <a href="avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact Us</a>
+               <a href="login.html"><button class="btn btn-login">Login</button></a> 
+              <a href="signup.html"><button class="btn btn-signup">Sign Up</button></a>  
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-section">
+        <div class="container">
+            <h1 class="page-title">Book Your Cab</h1>
+            <p class="page-subtitle">Fill in your trip details and we'll find the perfect ride for you</p>
+
+            <div class="form-card">
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="pickup-location"><i class="fas fa-map-marker-alt"></i> Pickup Location</label>
+                        <input type="text" id="pickup-location" name="pickup" placeholder="Enter pickup address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dropoff-location">Drop-off Location</label>
+                        <input type="text" id="dropoff-location" name="dropoff" placeholder="Enter destination address" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="travel-date">Travel Date</label>
+                            <input type="date" id="travel-date" name="date" placeholder="dd-mm-yyyy" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="travel-time">Travel Time</label>
+                            <input type="time" id="travel-time" name="time" placeholder="--:--" required>
+                        </div>
+                    </div>
+                    <!-- New Car Type Selection -->
+                    <div class="form-group">
+                        <label for="car-type">Car Type</label>
+                        <select id="car-type" name="carType">
+                            <option value="mini">Mini</option>
+                            <option value="sedan">Sedan</option>
+                            <option value="luxury">Luxury</option>
+                            <option value="suv">SUV</option>
+                            <option value="bus">Bus</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="num-passengers">Number of Passengers</label>
+                        <select id="num-passengers" name="passengers">
+                            <!-- Options will be dynamically populated by JavaScript -->
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-find-cabs" id="find-cabs-button">Find Available Cabs <i class="fas fa-arrow-right"></i></button>
+                </form>
+            </div>
+
+            <div class="booking-info-card">
+                <h3>Booking Information</h3>
+                <ul>
+                    <li>Free cancellation up to 1 hour before pickup</li>
+                    <li>All fares include taxes and tolls</li>
+                    <li>GPS tracking for real-time updates</li>
+                    <li>24/7 customer support available</li>
+                </ul>
+            </div>
+            <a href="../index.html" class="back-to-home">Back to Home</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <!-- Company Info -->
+            <div>
+                <h3 class="footer-title">CabBook</h3>
+                <p class="footer-text">Your reliable partner for comfortable and safe rides, anytime, anywhere.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="booking.html">Book Cab</a></li>
+                    <li><a href="avaialble.html">Available Cabs</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3 class="footer-title">Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 CabBook St, Cityville, Country</p>
+                <p><i class="fas fa-phone-alt"></i> +1 (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@cabbook.com</p>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter-section-footer">
+                <h3 class="footer-title">Newsletter</h3>
+                <p class="footer-text">Subscribe to our newsletter for the latest updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email" class="newsletter-input">
+                    <button type="submit" class="newsletter-button"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 CabBook. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Custom Message Box HTML -->
+    <div id="message-box-overlay" class="message-box-overlay hidden">
+        <div class="message-box">
+            <h3 id="message-box-title"></h3>
+            <p id="message-box-text"></p>
+            <button id="message-box-close">OK</button>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Function to show custom message box
+        function showMessageBox(title, message) {
+            document.getElementById('message-box-title').textContent = title;
+            document.getElementById('message-box-text').textContent = message;
+            document.getElementById('message-box-overlay').classList.remove('hidden');
+        }
+
+        // Event listener for closing custom message box
+        document.getElementById('message-box-close').addEventListener('click', () => {
+            document.getElementById('message-box-overlay').classList.add('hidden');
+        });
+
+        // JavaScript for Car Type and Passenger Count
+        const carTypeSelect = document.getElementById('car-type');
+        const numPassengersSelect = document.getElementById('num-passengers');
+        const bookingForm = document.getElementById('booking-form');
+
+        function updatePassengerOptions() {
+            const selectedCarType = carTypeSelect.value;
+            numPassengersSelect.innerHTML = ''; // Clear existing options
+
+            let maxPassengers = 0;
+            if (selectedCarType === 'mini' || selectedCarType === 'sedan' || selectedCarType === 'luxury') {
+                maxPassengers = 4;
+            } else if (selectedCarType === 'suv') {
+                maxPassengers = 6;
+            } else if (selectedCarType === 'bus') {
+                maxPassengers = 50; // Arbitrary large number for bus
+            }
+
+            for (let i = 1; i <= maxPassengers; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = `${i} Passenger${i > 1 ? 's' : ''}`;
+                numPassengersSelect.appendChild(option);
+            }
+        }
+
+        // Initial population of passenger options when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            updatePassengerOptions(); // Populate based on default selected car type (Mini)
+
+            // Pre-fill form fields from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            document.getElementById('pickup-location').value = urlParams.get('pickup') || '';
+            document.getElementById('dropoff-location').value = urlParams.get('dropoff') || '';
+            document.getElementById('travel-date').value = urlParams.get('date') || '';
+            document.getElementById('travel-time').value = urlParams.get('time') || '';
+
+            const carTypeParam = urlParams.get('carType');
+            if (carTypeParam) {
+                carTypeSelect.value = carTypeParam;
+                updatePassengerOptions(); // Update passenger options based on the pre-filled car type
+            }
+
+            const passengersParam = urlParams.get('passengers');
+            if (passengersParam) {
+                numPassengersSelect.value = passengersParam;
+            }
+        });
+
+        // Update passenger options whenever the car type changes
+        carTypeSelect.addEventListener('change', updatePassengerOptions);
+
+        // Event listener for form submission
+        bookingForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Prevent default form submission
+
+            const pickupLocation = document.getElementById('pickup-location').value;
+            const dropoffLocation = document.getElementById('dropoff-location').value;
+            const travelDate = document.getElementById('travel-date').value;
+            const travelTime = document.getElementById('travel-time').value;
+            const carType = carTypeSelect.value;
+            const numPassengers = numPassengersSelect.value;
+
+            if (pickupLocation && dropoffLocation && travelDate && travelTime && carType && numPassengers) {
+                // All fields are filled, navigate to available-cabs.html with parameters
+                const params = new URLSearchParams();
+                params.append('pickup', pickupLocation);
+                params.append('dropoff', dropoffLocation);
+                params.append('date', travelDate);
+                params.append('time', travelTime);
+                params.append('carType', carType);
+                params.append('passengers', numPassengers);
+                window.location.href = `available-cabs.html?${params.toString()}`;
+            } else {
+                // Show custom message if any field is empty
+                showMessageBox('Missing Information', 'Please fill in all trip details to find available cabs.');
+            }
+        });
+    </script>
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("booking-form");
+    if (!form) return;
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const data = {
+            pickup: document.getElementById("pickup-location")?.value,
+            drop: document.getElementById("dropoff-location")?.value,
+            date: document.getElementById("travel-date")?.value,
+            time: document.getElementById("travel-time")?.value,
+            carType: document.getElementById("car-type")?.value,
+            passengers: document.getElementById("num-passengers")?.value
+        };
+
+        localStorage.setItem("bookingDetails", JSON.stringify(data));
+        
+
+        const fromIndex = new URLSearchParams(window.location.search).get("from");
+        if (fromIndex === "ridecard") {
+            window.location.href = "details.html";
+        } else {
+            localStorage.setItem("cameFromBooking", "true");
+            window.location.href = "avaialble.html";
+        }
+    });
+});
+</script>
+
+
+
+
+<script>
+
+    // In booking.html, replace the form submit event listener with this:
+bookingForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    
+    const params = new URLSearchParams(window.location.search);
+    const fromRidecard = params.get('from') === 'ridecard';
+    
+    const pickupLocation = document.getElementById('pickup-location').value;
+    const dropoffLocation = document.getElementById('dropoff-location').value;
+    const travelDate = document.getElementById('travel-date').value;
+    const travelTime = document.getElementById('travel-time').value;
+    const carType = carTypeSelect.value;
+    const numPassengers = numPassengersSelect.value;
+
+    if (pickupLocation && dropoffLocation && travelDate && travelTime && carType && numPassengers) {
+        // Store booking details in localStorage
+        const bookingDetails = {
+            pickup: pickupLocation,
+            drop: dropoffLocation,
+            date: travelDate,
+            time: travelTime,
+            passengers: numPassengers
+        };
+        localStorage.setItem('bookingDetails', JSON.stringify(bookingDetails));
+
+        if (fromRidecard) {
+            // If coming from ridecard, pass car details to details.html
+            const carDetails = {
+                name: params.get('carName'),
+                type: params.get('carType'),
+                price: params.get('carPrice'),
+                image: params.get('carImage'),
+                seats: params.get('carSeats')
+            };
+            localStorage.setItem('selectedCab', JSON.stringify(carDetails));
+            
+            window.location.href = 'details.html';
+        } else {
+            // Regular booking flow
+            window.location.href = 'avaialble.html';
+        }
+    } else {
+        showMessageBox('Missing Information', 'Please fill in all trip details to find available cabs.');
+    }
+});
+</script>
+
+
+</body>
+</html>

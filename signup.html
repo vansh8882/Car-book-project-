@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - CabBook</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font for Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f9fc;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background-color: #1a202c;
+            /* gray-900 */
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            /* shadow-lg */
+            padding-top: 1rem;
+            /* py-4 */
+            padding-bottom: 1rem;
+
+            /* py-4 */
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            /* text-2xl */
+            font-weight: 700;
+            /* font-bold */
+            color: #60a5fa;
+            /* blue-400 */
+        }
+
+        .nav-links {
+            display: none;
+            /* hidden */
+            gap: 1.5rem;
+            /* space-x-6 */
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            /* transition duration-300 */
+        }
+
+        .nav-link:hover {
+            color: #60a5fa;
+            /* hover:text-blue-400 */
+        }
+
+        .header-buttons {
+            display: none;
+            /* hidden */
+            gap: 1rem;
+            /* space-x-4 */
+        }
+
+        .header-buttons a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn {
+            font-weight: 600;
+            /* font-semibold */
+            padding: 0.5rem 1.5rem;
+            /* py-2 px-6 */
+            border-radius: 9999px;
+            /* rounded-full */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            /* shadow-md */
+            transition: background-color 0.3s ease;
+            /* transition duration-300 */
+            color: white;
+            border: none;
+            cursor: pointer;
+            /* Removed margin-top: 10%; as it was causing issues for .btn-card */
+        }
+
+        .btn-login {
+            background-color: #4b5563;
+            /* gray-700 */
+        }
+
+        .btn-login:hover {
+            background-color: #374151;
+            /* hover:bg-gray-600 */
+        }
+
+        .btn-signup {
+            background-color: #3b82f6;
+            /* blue-500 */
+        }
+
+        .btn-signup:hover {
+            background-color: #2563eb;
+            /* hover:bg-blue-600 */
+        }
+
+        .mobile-menu-button {
+            display: block;
+            /* md:hidden */
+            color: white;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            /* text-xl */
+            cursor: pointer;
+        }
+
+        /* Mobile menu base styles - hidden by default, shown by JS toggling 'hidden' class */
+        .mobile-menu {
+            background-color: #1f2937;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            /* No 'display' property here. It will be controlled by the 'hidden' class. */
+        }
+
+        /* The 'hidden' class for toggling visibility with JavaScript */
+        .hidden {
+            display: none !important;
+            /* Ensure it overrides other display properties */
+        }
+
+        .mobile-menu nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu nav .nav-link,
+        .mobile-menu nav .btn {
+            width: auto;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .section-gray {
+            background-color: #f3f4f6;
+            padding: 4rem 0;
+            min-height: calc(100vh - 150px);
+            /* Adjust for header and footer height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 28rem;
+            box-sizing: border-box;
+        }
+
+        .form-title {
+            font-size: 1.875rem;
+            font-weight: 800;
+            text-align: center;
+            color: #111827;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #4b5563;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-input {
+            display: block;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.5);
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: bold;
+            color: white;
+            background-color: #2563eb;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .form-button:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a202c;
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 2.5rem;
+            font-size: 0.875rem;
+        }
+
+        .footer-column .footer-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            color: #d1d5db;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social-links a {
+            color: #d1d5db;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .footer-social-links a:hover {
+            color: #60a5fa;
+            transform: scale(1.1);
+        }
+
+        .footer-heading {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-link-list,
+        .contact-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-link-list li,
+        .contact-list li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-link-list a,
+        .contact-list a {
+            color: #d1d5db;
+        }
+
+        .footer-link-list a:hover {
+            color: #60a5fa;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #d1d5db;
+        }
+
+        .contact-list .fas {
+            color: #60a5fa;
+        }
+
+        .newsletter-form {
+            display: flex;
+            border-radius: 9999px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .newsletter-input {
+            flex-grow: 1;
+            padding: 0.75rem 1.25rem;
+            border: none;
+            background-color: #4b5563;
+            color: white;
+        }
+
+        .newsletter-input::placeholder {
+            color: #d1d5db;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+        }
+
+        .newsletter-button {
+            background-color: #60a5fa;
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .newsletter-button:hover {
+            background-color: #3b82f6;
+        }
+
+        .footer-hr {
+            border: 0;
+            border-top: 1px solid #4b5563;
+            margin: 2.5rem 0;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+
+        /* Scroll Reveal Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 767px) {
+
+            .nav-links,
+            .nav-buttons {
+                display: none;
+            }
+
+            .mobile-menu-button {
+                display: block;
+            }
+
+            .mobile-menu {
+                display: none;
+                height: 0;
+                overflow: hidden;
+                transition: height 0.3s ease;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .mobile-menu.active {
+                display: flex;
+                height: auto;
+                padding: 1rem 0;
+            }
+
+            .mobile-nav-links {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+            .mobile-nav-links .nav-link,
+            .mobile-nav-links .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 768px) {
+
+            .nav-links,
+            .nav-buttons {
+                display: flex;
+                align-items: center;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+            }
+
+            .nav-buttons {
+                gap: 1rem;
+            }
+
+            .mobile-menu-button,
+            .mobile-menu {
+                display: none;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+  <header class="header">
+        <div class="container header-content">
+            <div class="logo">CabBook</div>
+            <nav class="nav-links">
+                <a href="../index.html" class="nav-link">Home</a>
+                <a href="booking.html" class="nav-link">Book Cab</a>
+                <a href="/avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="/about.html" class="nav-link">About</a>
+                <a href="/contact.html" class="nav-link">Contact Us</a>
+            </nav>
+            <div class="header-buttons">
+                <a href="compenents/login.html"><button class="btn btn-login">Login</button></a>
+                <a href="compenents/signup.html"><button class="btn btn-signup">Sign Up</button></a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <nav>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="compenents/booking.html" class="nav-link">Book Cab</a>
+                <a href="compenents/avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="compenents/about.html" class="nav-link">About</a>
+                <a href="compenents/contact.html" class="nav-link">Contact Us</a>
+                <a href="compenents/login.html"><button class="btn btn-login">Login</button></a>
+                <a href="compenents/signup.html"><button class="btn btn-signup">Sign Up</button></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <section class="section-gray">
+        <div class="form-container scroll-reveal">
+            <h2 class="form-title">Create a New Account</h2>
+            <form class="form-content">
+                <div class="form-group">
+                    <label for="name" class="form-label">Full Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required class="form-input">
+                </div>
+                <!-- New field for Username -->
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <input id="username" name="username" type="text" autocomplete="username" required
+                        class="form-input">
+                </div>
+                <!-- New field for Mobile Number -->
+                <div class="form-group">
+                    <label for="mobile" class="form-label">Mobile Number</label>
+                    <input id="mobile" name="mobile" type="tel" autocomplete="tel" required class="form-input">
+                </div>
+                <!-- New field for Address -->
+                <div class="form-group">
+                    <label for="address" class="form-label">Address</label>
+                    <input id="address" name="address" type="text" autocomplete="street-address" required
+                        class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="email-signup" class="form-label">Email Address</label>
+                    <input id="email-signup" name="email-signup" type="email" autocomplete="email" required
+                        class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="password-signup" class="form-label">Password</label>
+                    <input id="password-signup" name="password-signup" type="password" autocomplete="new-password"
+                        required class="form-input">
+                </div>
+                <button type="submit" class="form-button">
+                    Sign Up
+                </button>
+            </form>
+            <p style="margin-top: 1.5rem; text-align: center; font-size: 0.875rem; color: #4b5563;">
+                Already have an account?
+                <a href="login.html" style="font-weight: 500; color: #2563eb; transition: color 0.3s ease;">Log in</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Footer Column 1: CabBook Info -->
+                <div class="footer-column">
+                    <h4 class="footer-logo">CabBook</h4>
+                    <p class="footer-text">Your reliable partner for comfortable and safe rides, anytime, anywhere.</p>
+                    <div class="footer-social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Footer Column 2: Quick Links -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="../index.html" class="nav-link">Home</a></li>
+                        <li> <a href="booking.html" class="nav-link">Book Cab</a></li>
+                        <li> <a href="avaialble.html" class="nav-link">Available Cabs</a></li>
+                        <li> <a href="about.html" class="nav-link">About</a></li>
+                        <li> <a href="contact.html" class="nav-link">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Column 3: Contact Info -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-map-marker-alt"></i><span>123 CabBook St, Cityville, Country</span></li>
+                        <li><i class="fas fa-phone-alt"></i><span>+1 (123) 456-7890</span></li>
+                        <li><i class="fas fa-envelope"></i><a href="mailto:info@cabbook.com">info@cabbook.com</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Column 4: Newsletter -->
+                <div class="footer-column">
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p class="footer-text">Subscribe to our newsletter for the latest updates.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email" class="newsletter-input">
+                        <button type="submit" class="newsletter-button" aria-label="Subscribe">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <hr class="footer-hr">
+
+            <div class="footer-copyright">
+                <p>&copy; 2024 CabBook. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and Scroll Reveal Animation -->
+    <script>
+        const mobileMenuButton = document.querySelector('.mobile-menu-button');
+        const mobileMenu = document.querySelector('.mobile-menu');
+
+        // Function to toggle the mobile menu visibility
+        mobileMenuButton.addEventListener('click', function () {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Function to set up the Intersection Observer for scroll-reveal animations
+        function initializeScrollReveal() {
+            const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+            const observerOptions = {
+                root: null, // relative to the viewport
+                rootMargin: '0px',
+                threshold: 0.1 // 10% of the element must be visible
+            };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, observerOptions);
+
+            scrollRevealElements.forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Wait for the DOM to be fully loaded before running the scripts
+        document.addEventListener('DOMContentLoaded', initializeScrollReveal);
+    </script>
+</body>
+
+</html>

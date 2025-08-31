@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CabBook - Delhi to Shimla Package</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f7f7f7;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Header */
+        .header {
+            background-color: #1a202c;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #60a5fa;
+        }
+
+        .header-buttons {
+            display: none;
+            gap: 1rem;
+        }
+
+        .btn {
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: background-color 0.3s ease;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        /* Styling for anchor tags within header buttons */
+        .header-buttons .btn a {
+            color: white; /* Set text color to white */
+            text-decoration: none; /* Remove underline */
+        }
+
+        .btn-login {
+            background-color: #4b5563;
+        }
+
+        .btn-login:hover {
+            background-color: #374151;
+        }
+
+        .btn-signup {
+            background-color: #3b82f6;
+        }
+
+        .btn-signup:hover {
+            background-color: #2563eb;
+        }
+
+        .mobile-menu-button {
+            display: block;
+            color: white;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        /* Mobile menu base styles */
+        .mobile-menu {
+            background-color: #1f2937;
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* The 'hidden' class for toggling visibility with JavaScript */
+        .hidden {
+            display: none !important;
+        }
+
+        .mobile-menu nav {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .mobile-menu nav .nav-link,
+        .mobile-menu nav .btn {
+            width: auto;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+            margin-top: 1rem;
+        }
+        /* Styling for anchor tags within mobile menu buttons */
+        .mobile-menu nav .btn a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Page Specific Styles */
+        .page-section {
+            padding: 2rem 0;
+        }
+
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+
+        .breadcrumb a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .package-details-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .package-main-content {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .package-title-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .package-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+
+        .package-rating {
+            color: #4b5563;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .package-rating i {
+            color: #facc15;
+            margin-right: 0.25rem;
+        }
+
+        .package-short-description {
+            font-size: 1rem;
+            color: #4b5563;
+            margin-bottom: 1rem;
+        }
+
+        .package-duration-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .package-duration-details span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .package-image-container {
+            position: relative;
+            margin-top: 1.5rem;
+            border-radius: 0.75rem;
+            overflow: hidden;
+        }
+
+        .package-main-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 0.75rem;
+        }
+
+        .image-price-overlay {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1.25rem;
+        }
+
+        .package-sidebar {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            text-align: center;
+        }
+
+        .sidebar-price-block {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-price-block .current-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-right: 0.5rem;
+        }
+
+        .sidebar-price-block .old-price {
+            font-size: 1.5rem;
+            color: #6b7280;
+            text-decoration: line-through;
+        }
+
+        .sidebar-duration-time {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-button {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-sizing: border-box;
+        }
+
+        .btn-book-tour {
+            background-color: #1a202c;
+            color: white;
+        }
+
+        .btn-book-tour:hover {
+            background-color: #2d3748;
+        }
+
+        .btn-customize-tour {
+            background-color: #e5e7eb;
+            color: #1a202c;
+        }
+
+        .btn-customize-tour:hover {
+            background-color: #d1d5db;
+        }
+
+        .sidebar-help-section {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .sidebar-help-section h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-help-section p {
+            font-size: 0.875rem;
+            color: #4b5563;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-help-section a {
+            color: #3b82f6;
+            text-decoration: none;
+        }
+
+        .sidebar-help-section a:hover {
+            text-decoration: underline;
+        }
+
+        .other-popular-tours {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        .other-popular-tours h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+
+        .other-tour-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .other-tour-card img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+        }
+
+        .other-tour-card-content h5 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin: 0;
+        }
+
+        .other-tour-card-content p {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        /* Tabs Section */
+        .tabs-section {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-top: 2rem;
+        }
+
+        .tab-buttons {
+            display: flex;
+            justify-content: flex-start;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+            overflow-x: auto;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: 0.75rem 0;
+            margin-right: 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6b7280;
+            cursor: pointer;
+            transition: color 0.3s ease, border-bottom-color 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab-button.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+
+        .tab-content-item {
+            display: none;
+        }
+
+        .tab-content-item.active {
+            display: block;
+        }
+
+        .tab-content-item h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+
+        .tab-content-item p {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .tab-content-item ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tab-content-item ul li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            color: #4b5563;
+        }
+
+        .tab-content-item ul li i {
+            color: #10b981;
+            margin-right: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        /* We Drive in These Cities Section */
+        .cities-section {
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .cities-section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 2rem;
+        }
+
+        .cities-section p {
+            color: #4b5563;
+            margin-bottom: 2rem;
+        }
+
+        .cities-grid-small {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .city-item-small {
+            background-color: white;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .city-item-small a {
+            text-decoration: none;
+            color: #374151;
+            display: inline-block;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            background-color: #e5e7eb;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .city-item-small a:hover {
+            color: white;
+            background-color: #3b82f6;
+            text-decoration: none;
+        }
+
+        /* Ready for Your Next Adventure Section */
+        .adventure-section {
+            background-color: #1a202c;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .adventure-content-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .adventure-text-block h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .adventure-text-block p {
+            color: #d1d5db;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .adventure-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .btn-adventure {
+            width: 100%;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-contact-adventure {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .btn-contact-adventure:hover {
+            background-color: #2563eb;
+        }
+
+        .btn-browse-tours {
+            background-color: white;
+            color: #1a202c;
+        }
+
+        .btn-browse-tours:hover {
+            background-color: #e5e7eb;
+        }
+
+        .quick-contact-info {
+            background-color: #1f2937;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: left;
+        }
+
+        .quick-contact-info h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+
+        .quick-contact-info p {
+            font-size: 0.9rem;
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quick-contact-info a {
+            color: #9ca3af;
+            text-decoration: none;
+        }
+
+        .quick-contact-info a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* Footer */
+        .footer {
+            background-color: #1a202c;
+            color: white;
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .footer-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #60a5fa;
+        }
+
+        .footer-text {
+            color: #9ca3af;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #60a5fa;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 0.5rem;
+        }
+
+        .footer-links li a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links li a:hover {
+            color: #60a5fa;
+        }
+
+        .contact-info p {
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info i {
+            margin-right: 0.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-top-left-radius: 0.5rem;
+            border-bottom-left-radius: 0.5rem;
+            background-color: #374151;
+            border: 1px solid #4b5563;
+            color: white;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.5);
+        }
+
+        .newsletter-button {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem;
+            border-top-right-radius: 0.5rem;
+            border-bottom-right-radius: 0.5rem;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .newsletter-button:hover {
+            background-color: #2563eb;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #6b7280;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #374151;
+        }
+
+        /* Responsive Styles (Media Queries) */
+        @media (min-width: 768px) {
+            .header-content {
+                display: flex;
+            }
+            .nav-links {
+                display: flex;
+            }
+            .header-buttons {
+                display: flex;
+            }
+            .mobile-menu-button {
+                display: none;
+            }
+            /* Always hide on desktop, using !important for strong override */
+            .mobile-menu {
+                display: none !important;
+            }
+            .package-details-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+            .cities-grid-small {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .adventure-content-grid {
+                grid-template-columns: 2fr 1fr;
+                text-align: left;
+            }
+            .adventure-buttons {
+                flex-direction: row;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .newsletter-section-footer {
+                grid-column: span 3 / span 3;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cities-grid-small {
+                grid-template-columns: repeat(5, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .newsletter-section-footer {
+                grid-column: span 1 / span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+   <header class="header">
+        <div class="container header-content">
+            <div class="logo">CabBook</div>
+            <nav class="nav-links">
+                <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../Booking.html" class="nav-link">Book Cab</a>
+                <a href="../avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="../about.html" class="nav-link">About</a>
+                <a href="../contact.html" class="nav-link">Contact Us</a>
+            </nav>
+            <div class="header-buttons">
+                <button class="btn btn-login"><a href="../login.html">Login</a></button>
+                <button class="btn btn-signup"><a href="../signup.html">Sign Up</a></button>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <nav>
+                 <a href="../../index.html" class="nav-link">Home</a>
+                <a href="../Booking.html" class="nav-link">Book Cab</a>
+                <a href="../avaialble.html" class="nav-link">Available Cabs</a>
+                <a href="../about.html" class="nav-link">About</a>
+                <a href="../contact.html" class="nav-link">Contact Us</a><button class="btn btn-login"><a href="login.html">Login</a></button>
+                 <button class="btn btn-login"><a href="../login.html">Login</a></button>
+                <button class="btn btn-signup"><a href="../signup.html">Sign Up</a></button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-section">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="../index.html">Home</a> > <a href="#">Tour Packages</a> > Delhi to Shimla Package
+            </div>
+
+            <div class="package-details-grid">
+                <!-- Main Package Content -->
+                <div class="package-main-content">
+                    <div class="package-title-section">
+                        <h1 class="package-title">Delhi to Shimla Package</h1>
+                        <p class="package-rating">
+                            <i class="fas fa-star"></i> 4.8 (312 reviews)
+                        </p>
+                        <p class="package-short-description">Himalayan Hills & Scenic Beauty Tour</p>
+                        <div class="package-duration-details">
+                            <span><i class="fas fa-calendar-alt"></i> 4 Days / 3 Nights</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Starting from Delhi</span>
+                            <span><i class="fas fa-utensils"></i> Meals: 2 Persons</span>
+                        </div>
+                    </div>
+                    <div class="package-image-container">
+                        <img src="https://placehold.co/800x400/87CEEB/FFFFFF?text=Delhi+to+Shimla+Tour" alt="Delhi to Shimla Tour" class="package-main-image">
+                        <div class="image-price-overlay">$399</div>
+                    </div>
+
+                    <!-- Tabs Section -->
+                    <div class="tabs-section" style="margin-top: 2rem; box-shadow: none; padding: 0;">
+                        <div class="tab-buttons">
+                            <button class="tab-button active" data-tab="overview">Overview</button>
+                            <button class="tab-button" data-tab="about">About This Tour</button>
+                            <button class="tab-button" data-tab="highlights">Tour Highlights</button>
+                            <button class="tab-button" data-tab="partners">Travel Partners</button>
+                        </div>
+
+                        <div id="tab-overview" class="tab-content-item active">
+                            <h3>Overview</h3>
+                            <p>Escape to the Queen of Hills with our Delhi to Shimla package. Enjoy the breathtaking views of the Himalayas, explore colonial-era architecture, and experience the charm of a mountain retreat.</p>
+                            <p>This tour is perfect for nature lovers and those seeking a peaceful getaway from city life.</p>
+                        </div>
+
+                        <div id="tab-about" class="tab-content-item">
+                            <h3>About This Tour</h3>
+                            <p>This 4-day, 3-night tour takes you on a scenic drive from Delhi to Shimla. You'll have ample time to explore the Ridge, Mall Road, Jakhu Temple, and other key attractions while enjoying the cool climate and serene environment of the hills.</p>
+                        </div>
+
+                        <div id="tab-highlights" class="tab-content-item">
+                            <h3>Tour Highlights</h3>
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Scenic drive from Delhi to Shimla</li>
+                                <li><i class="fas fa-check-circle"></i> Visit to The Ridge and Mall Road</li>
+                                <li><i class="fas fa-check-circle"></i> Excursion to Kufri</li>
+                                <li><i class="fas fa-check-circle"></i> Jakhu Temple visit</li>
+                                <li><i class="fas fa-check-circle"></i> Comfortable AC transportation</li>
+                            </ul>
+                        </div>
+
+                        <div id="tab-partners" class="tab-content-item">
+                            <h3>Our Travel Partners</h3>
+                            <p>Our partners in Shimla are carefully selected to ensure you have the best experience, from comfortable stays to reliable local transportation and friendly guides who know the hills inside and out.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar (Booking Form and Other Tours) -->
+                <div class="package-sidebar">
+                    <div class="sidebar-price-block">
+                        <span class="current-price">$399</span>
+                        <span class="old-price">$549</span>
+                    </div>
+                    <p class="sidebar-duration-time">Duration: 4 Days 3 Nights | Time: 6:00 am</p>
+                    <a href="confirm-pack" class="sidebar-button btn-book-tour" onclick="storePackageDetails()">Book This Tour</a>
+
+                    <a href="custom.html" class="sidebar-button btn-customize-tour">Customize Tour</a>
+
+                    <div class="sidebar-help-section">
+                        <h4>Need Help?</h4>
+                        <p><i class="fas fa-phone-alt"></i> +91 987 654 3210</p>
+                        <p><i class="fas fa-envelope"></i> <a href="mailto:tours@cabbook.com">tours@cabbook.com</a></p>
+                    </div>
+
+                    
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    
+
+    <!-- Ready for Your Next Adventure Section -->
+    <section class="adventure-section">
+        <div class="container adventure-content-grid">
+            <div class="adventure-text-block">
+                <h2>Ready for Your Next Adventure?</h2>
+                <p>Book your dream tour package today and create memories that will last a lifetime. Our expert travel consultants are here to help you plan the perfect trip.</p>
+                <div class="adventure-buttons">
+                    <a href="contact.html" class="btn-adventure btn-contact-adventure">Contact Us</a>
+                    <a href="#" class="btn-adventure btn-browse-tours">Browse All Tours</a>
+                </div>
+            </div>
+            <div class="quick-contact-info">
+                <h3>Quick Contact</h3>
+                <p><i class="fas fa-phone-alt"></i> +91 987 654 3210</p>
+                <p><i class="fas fa-envelope"></i> <a href="mailto:tours@cabbook.com">tours@cabbook.com</a></p>
+                <p><i class="fas fa-headset"></i> 24/7 Customer Support</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <!-- Company Info -->
+            <div>
+                <h3 class="footer-title">CabBook</h3>
+                <p class="footer-text">Your reliable partner for comfortable and safe rides, anytime, anywhere.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-links">
+                <h3 class="footer-title">Quick Links</h3>
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../booking.html">Book Cab</a></li>
+                    <li><a href="../avaialble.html">Available Cabs</a></li>
+                    <li><a href="../about.html">About Us</a></li>
+                    <li><a href="../contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <h3 class="footer-title">Contact Info</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 CabBook St, Cityville, Country</p>
+                <p><i class="fas fa-phone-alt"></i> +1 (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@cabbook.com</p>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter-section-footer">
+                <h3 class="footer-title">Newsletter</h3>
+                <p class="footer-text">Subscribe to our newsletter for the latest updates.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email" class="newsletter-input">
+                    <button type="submit" class="newsletter-button"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 CabBook. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tab functionality
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content-item');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    button.classList.add('active');
+                    document.getElementById(`tab-${button.dataset.tab}`).classList.add('active');
+                });
+            });
+        });
+    </script>
+
+
+    <script>
+    function storePackageDetails() {
+        const packageInfo = {
+            title: document.querySelector(".package-title").textContent,
+            price: document.querySelector(".current-price").textContent,
+            duration: document.querySelector(".package-duration-details").textContent,
+            image: document.querySelector(".package-main-image").src
+        };
+        localStorage.setItem("selectedPackage", JSON.stringify(packageInfo));
+        
+
+    }
+</script>
+
+
+<script>
+  document.getElementById("book-tour-btn").addEventListener("click", function () {
+    const packageInfo = {
+      title: "Delhi to shimla",
+      price: "$499",
+      duration: "5 Days / 4 Nights",
+      image: "https://placehold.co/800x400/FFA500/000000?text=delhi-shimla "
+    };
+
+    localStorage.setItem("selectedPackage", JSON.stringify(packageInfo));
+    localStorage.removeItem("customPackage"); // Remove custom data
+    window.location.href = "custom-summary.html";
+  });
+</script>
+
+</body>
+</html>

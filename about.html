@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CabBook - About Us</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        /* Custom CSS for scroll-reveal animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="text-gray-800">
+
+    <!-- Header Section -->
+    <header class="bg-gray-900 text-white shadow-lg py-4 sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-blue-400">CabBook</a>
+            <nav class="hidden md:flex space-x-6">
+                <!-- Corrected navigation links with Tailwind hover classes for smooth transition -->
+                 <a href="../index.html" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md font-medium transition-colors duration-200">Home</a>
+                <a href="Booking.html" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md font-medium transition-colors duration-200">Book Cab</a>
+                <a href="avaialble.html" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md font-medium transition-colors duration-200">Available Cabs</a>
+                <a href="about.html" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md font-medium transition-colors duration-200">About</a>
+                <a href="contact.html" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md font-medium transition-colors duration-200">Contact Us</a>
+               
+            </nav>
+            <div class="hidden md:flex space-x-4">
+                <!-- Login and Sign Up buttons also have transitions -->
+                <a href="login.html" class="bg-gray-700 text-white hover:bg-gray-600 transition-colors duration-200 px-4 py-2 rounded-full font-bold">Login</a>
+                <a href="signup.html" class="bg-blue-400 text-white hover:bg-blue-500 transition-colors duration-200 px-4 py-2 rounded-full font-bold">Sign Up</a>
+            </div>
+            <button class="mobile-menu-button md:hidden text-xl" aria-label="Toggle mobile menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="mobile-menu hidden md:hidden">
+            <nav class="flex flex-col items-center gap-3 py-4">
+                <!-- Mobile navigation links with smooth transition -->
+                <a href="../index.html" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md font-medium transition-colors duration-200">Home</a>
+                <a href="Booking.html" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md font-medium transition-colors duration-200">Book Cab</a>
+                <a href="avaialble.html" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md font-medium transition-colors duration-200">Available Cabs</a>
+                <a href="about.html" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md font-medium transition-colors duration-200">About</a>
+                <a href="contact.html" class="text-gray-300 hover:text-blue-400 px-3 py-2 rounded-md font-medium transition-colors duration-200">Contact Us</a>
+                <a href="login.html" class="bg-gray-700 text-white hover:bg-gray-600 transition-colors duration-200 px-4 py-2 rounded-full font-bold w-full text-center">Login</a>
+                <a href="signup.html" class="bg-blue-400 text-white hover:bg-blue-500 transition-colors duration-200 px-4 py-2 rounded-full font-bold w-full text-center">Sign Up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- About Us Hero Section -->
+        <section class="py-20 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-800 mb-4 scroll-reveal">About Us</h1>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto scroll-reveal" style="transition-delay: 0.1s;">
+                    Your journey is our priority. We are committed to providing a reliable, safe, and convenient travel experience for everyone.
+                </p>
+            </div>
+        </section>
+
+        <!-- Company Story Section -->
+        <section class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <div class="md:w-1/2 scroll-reveal">
+                        <img src="https://placehold.co/600x400/94A3B8/ffffff?text=Our+Story" alt="Our team discussing" class="rounded-xl shadow-xl">
+                    </div>
+                    <div class="md:w-1/2 scroll-reveal" style="transition-delay: 0.2s;">
+                        <h2 class="text-4xl font-bold text-gray-800 mb-6">Our Story & Mission</h2>
+                        <p class="text-gray-600 mb-4">
+                            Founded in 2020, CabBook was born out of a desire to revolutionize the urban travel experience. We saw a need for a service that combined the best of technology with a human-centric approach, focusing on customer safety and satisfaction above all else. Our mission is to connect communities by providing seamless, affordable, and safe transportation for every person, everywhere.
+                        </p>
+                        <p class="text-gray-600">
+                            We've grown from a small team of passionate individuals into a leading service provider, but our core values remain the same: reliability, integrity, and a relentless commitment to our customers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Values Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl font-extrabold text-gray-800 mb-12 scroll-reveal">Our Core Values</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Value Card 1: Safety -->
+                    <div class="card scroll-reveal">
+                        <div class="p-6 bg-blue-50 rounded-xl shadow-md">
+                            <i class="fas fa-shield-alt text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Safety First</h3>
+                            <p class="text-gray-600">Your safety is our top priority. We implement rigorous checks and provide in-app safety features.</p>
+                        </div>
+                    </div>
+                    <!-- Value Card 2: Innovation -->
+                    <div class="card scroll-reveal" style="transition-delay: 0.1s;">
+                        <div class="p-6 bg-blue-50 rounded-xl shadow-md">
+                            <i class="fas fa-lightbulb text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Constant Innovation</h3>
+                            <p class="text-gray-600">We continuously improve our technology and services to offer the best possible experience.</p>
+                        </div>
+                    </div>
+                    <!-- Value Card 3: Integrity -->
+                    <div class="card scroll-reveal" style="transition-delay: 0.2s;">
+                        <div class="p-6 bg-blue-50 rounded-xl shadow-md">
+                            <i class="fas fa-handshake text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">Transparent & Fair</h3>
+                            <p class="text-gray-600">We believe in transparent pricing and fair treatment for both riders and drivers.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Impact Section -->
+        <section id="our-impact" class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl font-extrabold text-gray-800 mb-4 scroll-reveal">Our Impact</h2>
+                <p class="text-gray-600 max-w-3xl mx-auto mb-12 scroll-reveal" style="transition-delay: 0.1s;">
+                    We are proud of the positive impact we've made on our communities. Here are a few key metrics that showcase our growth and commitment.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Stat Card 1 -->
+                    <div class="impact-card scroll-reveal" style="transition-delay: 0.2s;">
+                        <div class="p-6 bg-white rounded-xl shadow-md">
+                            <i class="fas fa-road text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-5xl font-bold text-gray-900">1M+</h3>
+                            <p class="text-gray-600 mt-2">Total Rides Completed</p>
+                        </div>
+                    </div>
+                    <!-- Stat Card 2 -->
+                    <div class="impact-card scroll-reveal" style="transition-delay: 0.3s;">
+                        <div class="p-6 bg-white rounded-xl shadow-md">
+                            <i class="fas fa-city text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-5xl font-bold text-gray-900">50+</h3>
+                            <p class="text-gray-600 mt-2">Cities Served</p>
+                        </div>
+                    </div>
+                    <!-- Stat Card 3 -->
+                    <div class="impact-card scroll-reveal" style="transition-delay: 0.4s;">
+                        <div class="p-6 bg-white rounded-xl shadow-md">
+                            <i class="fas fa-car-side text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-5xl font-bold text-gray-900">10k+</h3>
+                            <p class="text-gray-600 mt-2">Drivers on Platform</p>
+                        </div>
+                    </div>
+                    <!-- Stat Card 4 -->
+                    <div class="impact-card scroll-reveal" style="transition-delay: 0.5s;">
+                        <div class="p-6 bg-white rounded-xl shadow-md">
+                            <i class="fas fa-users text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-5xl font-bold text-gray-900">500k+</h3>
+                            <p class="text-gray-600 mt-2">Happy Customers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Meet Our Team Section -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-4xl font-extrabold text-gray-800 mb-12 scroll-reveal">Meet Our Team</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Team Member 1 -->
+                    <div class="team-member scroll-reveal">
+                        <img src="https://placehold.co/200x200/94A3B8/ffffff?text=John" alt="Team Member 1" class="w-40 h-40 object-cover rounded-full mx-auto mb-4 shadow-lg">
+                        <h4 class="text-xl font-semibold text-gray-800">John Doe</h4>
+                        <p class="text-blue-600 font-medium">Co-Founder & CEO</p>
+                    </div>
+                    <!-- Team Member 2 -->
+                    <div class="team-member scroll-reveal" style="transition-delay: 0.1s;">
+                        <img src="https://placehold.co/200x200/94A3B8/ffffff?text=Jane" alt="Team Member 2" class="w-40 h-40 object-cover rounded-full mx-auto mb-4 shadow-lg">
+                        <h4 class="text-xl font-semibold text-gray-800">Jane Smith</h4>
+                        <p class="text-blue-600 font-medium">Head of Operations</p>
+                    </div>
+                    <!-- Team Member 3 -->
+                    <div class="team-member scroll-reveal" style="transition-delay: 0.2s;">
+                        <img src="https://placehold.co/200x200/94A3B8/ffffff?text=Alex" alt="Team Member 3" class="w-40 h-40 object-cover rounded-full mx-auto mb-4 shadow-lg">
+                        <h4 class="text-xl font-semibold text-gray-800">Alex Johnson</h4>
+                        <p class="text-blue-600 font-medium">Chief Technology Officer</p>
+                    </div>
+                    <!-- Team Member 4 -->
+                    <div class="team-member scroll-reveal" style="transition-delay: 0.3s;">
+                        <img src="https://placehold.co/200x200/94A3B8/ffffff?text=Emily" alt="Team Member 4" class="w-40 h-40 object-cover rounded-full mx-auto mb-4 shadow-lg">
+                        <h4 class="text-xl font-semibold text-gray-800">Emily Chen</h4>
+                        <p class="text-blue-600 font-medium">Lead Designer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- New Multi-column Footer Section -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+                <!-- Footer Column 1: CabBook Info -->
+                <div>
+                    <h4 class="text-2xl font-bold text-blue-400 mb-4">CabBook</h4>
+                    <p class="text-gray-300 mb-6">Your reliable partner for comfortable and safe rides, anytime, anywhere.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-blue-400 transition-colors duration-200" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <!-- Footer Column 2: Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="../index.html" class="text-gray-300 hover:text-blue-400 transition-colors duration-200">Home</a></li>
+                        <li><a href="Booking.html" class="text-gray-300 hover:text-blue-400 transition-colors duration-200">Book Cab</a></li>
+                        <li><a href="avaialble.html" class="text-gray-300 hover:text-blue-400 transition-colors duration-200">Available Cabs</a></li>
+                        <li><a href="about.html" class="text-gray-300 hover:text-blue-400 transition-colors duration-200">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-300 hover:text-blue-400 transition-colors duration-200">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Footer Column 3: Contact Info -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-blue-400 mt-1 mr-3"></i>
+                            <span class="text-gray-300">123 CabBook St, Cityville, Country</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-blue-400 mr-3"></i>
+                            <span class="text-gray-300">+1 (123) 456-7890</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-blue-400 mr-3"></i>
+                            <a href="mailto:info@cabbook.com" class="text-gray-300 hover:text-blue-400 transition-colors duration-200">info@cabbook.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Footer Column 4: Newsletter -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-300 mb-4">Subscribe to our newsletter for the latest updates.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your Email" class="flex-grow p-2 rounded-l-full bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-400">
+                        <button type="submit" class="bg-blue-400 text-white p-2 rounded-r-full hover:bg-blue-500 transition-colors duration-200" aria-label="Subscribe">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <hr class="border-gray-700 my-8">
+
+            <div class="text-center text-gray-400 text-sm">
+                <p>&copy; 2024 CabBook. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu and Scroll Reveal -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Mobile Menu Toggle
+            const mobileMenuButton = document.querySelector('.mobile-menu-button');
+            const mobileMenu = document.querySelector('.mobile-menu');
+
+            mobileMenuButton.addEventListener('click', function () {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Scroll Reveal Animation
+            const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+
+            const observerOptions = {
+                root: null, // relative to the viewport
+                rootMargin: '0px',
+                threshold: 0.1 // 10% of the element must be visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target); // Stop observing once visible
+                    }
+                });
+            }, observerOptions);
+
+            scrollRevealElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
